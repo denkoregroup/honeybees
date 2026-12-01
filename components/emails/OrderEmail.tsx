@@ -10,6 +10,7 @@ import {
   Row,
   Column,
 } from "react-email"
+import { CONTACT_EMAIL } from "@/lib/site"
 import type { CartItem } from "@/lib/types"
 
 interface OrderEmailProps {
@@ -114,7 +115,7 @@ export function OrderEmail({
 
           <Hr style={{ borderColor: "#e8e4de", margin: "32px 0 16px" }} />
           <Text style={{ fontSize: "12px", color: "#999", textAlign: "center" }}>
-            HoneyBee Designs · hello@honeybeedesigns.com
+            HoneyBee Designs · {CONTACT_EMAIL}
           </Text>
         </Container>
       </Body>

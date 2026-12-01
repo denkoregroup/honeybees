@@ -8,6 +8,7 @@ import {
   Heading,
   Hr,
 } from "react-email"
+import { CONTACT_EMAIL } from "@/lib/site"
 import type { ContactFormData } from "@/lib/types"
 
 interface ContactEmailProps {
@@ -74,7 +75,7 @@ export function ContactEmail({ data }: ContactEmailProps) {
 
           <Hr style={{ borderTop: "1px solid #e8e4de", margin: "32px 0 16px" }} />
           <Text style={{ fontSize: "12px", color: "#999", textAlign: "center" }}>
-            HoneyBee Designs · hello@honeybeedesigns.com
+            HoneyBee Designs · {CONTACT_EMAIL}
           </Text>
         </Container>
       </Body>

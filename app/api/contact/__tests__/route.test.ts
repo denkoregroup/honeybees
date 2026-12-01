@@ -57,6 +57,7 @@ beforeEach(() => {
 
 afterEach(() => {
   vi.restoreAllMocks()
+  vi.unstubAllEnvs()
 })
 
 describe("POST /api/contact", () => {
@@ -75,6 +76,20 @@ describe("POST /api/contact", () => {
     expect(options.replyTo).toBe(EMAIL)
     expect(options.subject).toBe(`New Contact Message from ${NAME}`)
     expect(options.react.data).toEqual({ name: NAME, email: EMAIL, message: MESSAGE })
+  })
+
+  it("sends from the shop's domain to Sarah's Gmail when CONTACT_EMAIL is unset", async () => {
+    vi.stubEnv("CONTACT_EMAIL", undefined)
+    await postJson(VALID)
+    const options = send.mock.calls[0][0]
+    expect(options.from).toBe("HoneyBee Designs <noreply@honeybeedesigns.shop>")
+    expect(options.to).toBe("honeybeedesign18@gmail.com")
+  })
+
+  it("sends to CONTACT_EMAIL when it is set", async () => {
+    vi.stubEnv("CONTACT_EMAIL", "inbox@example.test")
+    await postJson(VALID)
+    expect(send.mock.calls[0][0].to).toBe("inbox@example.test")
   })
 
   it("accepts fields exactly at the length limits", async () => {

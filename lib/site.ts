@@ -6,6 +6,9 @@ export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://honeybeedes
 
 export const SITE_NAME = "HoneyBee Designs"
 
+/** The address customers write to: shown on the site and in emails, and the contact form's default inbox. */
+export const CONTACT_EMAIL = "honeybeedesign18@gmail.com"
+
 /**
  * Open Graph fields every page shares. A page that sets its own `openGraph` replaces the layout's
  * whole object (Next merges metadata shallowly), so such pages spread this in first.
