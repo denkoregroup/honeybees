@@ -58,6 +58,7 @@ Not done until answered. Steps 14 and 21 depend on the first two.
   - Done when: the password page is off.
 
 - [ ] **7. Decide the token type** (David, [#18](https://github.com/denkoregroup/honeybees/issues/18)). See "Decision: private token" below.
+  - Where: Vercel already has the Shopify keys with the token type set to `public` (David, Dec 1). This page can't see Vercel: check that Production and Preview both show `public`.
   - Done when: you ticked one option there, and Vercel Production and Preview match it. Redeploy after any change.
 
 - [ ] **8. Branded checkout** (David, [#46](https://github.com/denkoregroup/honeybees/issues/46))
@@ -143,14 +144,14 @@ For David ([#18](https://github.com/denkoregroup/honeybees/issues/18)). Facts:
 
 - The code sends the token as private unless `SHOPIFY_STOREFRONT_TOKEN_TYPE` is `public`. If the variable is unset it assumes private.
 - CI sets it to `public` in `.github/workflows/ci.yml`. The first CI build got a 403 because a public token was sent as private ([SHOPIFY_LESSONS](SHOPIFY_LESSONS.md)). That file says the type must be set in every environment that builds.
-- Vercel: [#17](https://github.com/denkoregroup/honeybees/issues/17) speaks of a private token, the lessons file speaks of public. Check what Vercel Production and Preview hold.
+- Vercel: David says the Shopify keys are set there with the token type `public` (Dec 1). [#17](https://github.com/denkoregroup/honeybees/issues/17) still speaks of a private token, so the issue text is out of date. This page can't see Vercel: glance at Production and Preview to confirm.
 - The Storefront token is only used on the server and never reaches the browser ([ARCHITECTURE](ARCHITECTURE.md)).
 - With a private token, cart requests also send the buyer's IP to Shopify. With a public token they don't.
 - #18 says that if the private token is refused (403) while the public one works, record the cause in the lessons log ([#22](https://github.com/denkoregroup/honeybees/issues/22)).
 
 Options:
 
-- [ ] **Stay on public.** Set `SHOPIFY_STOREFRONT_TOKEN_TYPE=public` in Vercel Production and Preview. Skip the private-token step in #18.
+- [ ] **Stay on public** (what Vercel holds today, per David). Keep `SHOPIFY_STOREFRONT_TOKEN_TYPE=public` in Vercel Production and Preview. Skip the private-token step in #18.
 - [ ] **Move to private.** Generate the private token in Shopify and store it only in Vercel (never in the repo). Set the type to `private` or remove it. Redeploy, run `pnpm verify:shopify`, add something to a cart. If it returns 403, record the cause in [SHOPIFY_LESSONS](SHOPIFY_LESSONS.md) and go back to public.
 
 The rest of #18 (duplicate and empty collections) isn't a launch-day step here.
@@ -173,7 +174,7 @@ Names only, never values. "Should be set in" comes from the code and CI file, no
 Notes:
 
 - The first two are required: without them the app won't start and a build fails ([README](../README.md)). Previews and CI build against the live store, so they need these too.
-- Token type: the code accepts `private` or `public` and assumes `private` if it's unset. CI uses `public`. For Vercel see "Decision: private token".
+- Token type: the code accepts `private` or `public` and assumes `private` if it's unset. CI uses `public`, and David says Vercel does too (Dec 1). See "Decision: private token".
 - `SHOPIFY_STOREFRONT_API_VERSION` has a default in the code. Leave it unset unless you mean to change it.
 - `CONTACT_EMAIL` and `NEXT_PUBLIC_SITE_URL` have defaults in the code, but [#34](https://github.com/denkoregroup/honeybees/issues/34) says to set them explicitly. The `CONTACT_EMAIL` default is a `honeybeedesigns.com` address, a domain [#81](https://github.com/denkoregroup/honeybees/issues/81) says Sarah doesn't appear to own. [#81](https://github.com/denkoregroup/honeybees/issues/81) also moves the sender to `noreply@honeybeedesigns.shop`; until it merges, the code still sends from `honeybeedesigns.com`.
 - `NEXT_PUBLIC_SITE_URL` is read at build time: redeploy after changing it.
