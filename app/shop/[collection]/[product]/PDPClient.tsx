@@ -3,7 +3,7 @@
 import { useState } from "react"
 import Image from "next/image"
 import Link from "next/link"
-import { Minus, Plus, ShoppingBag, Shield, RefreshCw } from "lucide-react"
+import { Minus, Plus, ShoppingBag, Shield } from "lucide-react"
 import { Accordion } from "@/components/ui/accordion"
 import { useCartStore } from "@/store/cart"
 import { VariantPicker } from "@/components/features/VariantPicker"
@@ -22,7 +22,6 @@ interface PDPClientProps {
 
 const TRUST_ICONS = [
   { Icon: Shield, text: "Secure checkout" },
-  { Icon: RefreshCw, text: "Easy returns" },
 ]
 
 const ACCORDION_ITEMS = (description: string) => [
@@ -33,11 +32,7 @@ const ACCORDION_ITEMS = (description: string) => [
   {
     title: "Shipping & Processing",
     content: (
-      <ul className="space-y-1">
-        <li>• Orders typically process in 3–5 business days</li>
-        <li>• Standard shipping: 5–7 business days</li>
-        <li>• Expedited options available at checkout</li>
-      </ul>
+      <p>Processing: about 3–4 business days, not including shipping</p>
     ),
   },
   {

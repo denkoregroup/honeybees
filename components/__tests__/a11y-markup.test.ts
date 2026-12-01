@@ -7,7 +7,7 @@ import type { ProductSummary } from "@/lib/storefront/types"
 import { ContactForm } from "../features/ContactForm"
 import { ProductCard } from "../features/ProductCard"
 import { ShopFilters } from "../features/ShopFilters"
-import { EmailSignup } from "../home/EmailSignup"
+import { EmailSignup, NewsletterBox } from "../home/EmailSignup"
 import { FeaturedProducts } from "../home/FeaturedProducts"
 import { Header } from "../layout/Header"
 
@@ -133,8 +133,16 @@ describe("forms", () => {
     expect(autocomplete("cf-email")).toBe("email")
   })
 
-  it("EmailSignup: both email boxes have a label and a focus ring", () => {
+  it("EmailSignup: the say-hello strip is a named region with a mailto link that has a focus ring", () => {
     const html = renderToStaticMarkup(createElement(EmailSignup))
+    expect(html).toContain('aria-label="Say hello"')
+    const link = tags(html, "a")[0]
+    expect(attr(link, "href")).toMatch(/^mailto:/)
+    expect(attr(link, "class")).toContain("focus-ring")
+  })
+
+  it("NewsletterBox (hidden for now): both email boxes have a label and a focus ring", () => {
+    const html = renderToStaticMarkup(createElement(NewsletterBox))
     const inputs = tags(html, "input")
     expect(inputs).toHaveLength(2)
     for (const input of inputs) {

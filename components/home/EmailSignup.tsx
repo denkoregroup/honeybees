@@ -1,42 +1,11 @@
 "use client"
 
 import { useState } from "react"
+import { Mail } from "lucide-react"
 import { CONTACT_EMAIL } from "@/lib/site"
 
-const SOCIAL = [
-  {
-    label: "Facebook",
-    href: "https://facebook.com/honeybeedesigns",
-    bg: "#1877F2",
-    content: <span style={{ color: "white", fontWeight: 900, fontSize: "16px" }}>f</span>,
-  },
-  {
-    label: "Instagram",
-    href: "https://instagram.com/honeybeedesigns",
-    bg: "linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888)",
-    content: <span style={{ fontSize: "16px" }}>📷</span>,
-  },
-  {
-    label: "TikTok",
-    href: "https://tiktok.com/@honeybeedesigns",
-    bg: "#000000",
-    content: <span style={{ color: "white", fontSize: "18px" }}>♪</span>,
-  },
-  {
-    label: "Pinterest",
-    href: "https://pinterest.com/honeybeedesigns",
-    bg: "#E60023",
-    content: <span style={{ color: "white", fontWeight: 900, fontSize: "16px" }}>P</span>,
-  },
-  {
-    label: "Email",
-    href: `mailto:${CONTACT_EMAIL}`,
-    bg: "var(--color-coral-ink)",
-    content: <span style={{ color: "white", fontSize: "16px" }}>✉</span>,
-  },
-]
-
-export function EmailSignup() {
+/** The newsletter box. Hidden until #13 decides on a newsletter; the page shows EmailSignup (a say-hello strip) instead. */
+export function NewsletterBox() {
   const [email, setEmail] = useState("")
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle")
   const [errorMessage, setErrorMessage] = useState("")
@@ -123,7 +92,7 @@ export function EmailSignup() {
           maxWidth: "1200px",
           margin: "0 auto",
           display: "grid",
-          gridTemplateColumns: "160px 1fr auto",
+          gridTemplateColumns: "160px 1fr",
           gap: "24px",
           alignItems: "center",
         }}
@@ -224,72 +193,12 @@ export function EmailSignup() {
             </p>
           )}
         </div>
-
-        {/* Col 3 — Follow Us */}
-        <div
-          style={{
-            display: "flex",
-            flexDirection: "column",
-            alignItems: "flex-start",
-            gap: "10px",
-            borderLeft: "1px solid var(--color-border)",
-            paddingLeft: "24px",
-          }}
-        >
-          <p
-            style={{
-              fontFamily: "var(--font-montserrat)",
-              fontSize: "11px",
-              fontWeight: 700,
-              color: "var(--color-coral-ink)",
-              textTransform: "uppercase",
-              letterSpacing: "0.1em",
-              margin: 0,
-            }}
-          >
-            FOLLOW US
-          </p>
-          <div style={{ display: "flex", flexDirection: "row", gap: "8px", alignItems: "center" }}>
-            {SOCIAL.map(({ label, href, bg, content }) => (
-              <a
-                key={label}
-                href={href}
-                aria-label={label}
-                className="focus-ring"
-                style={{
-                  width: "36px",
-                  height: "36px",
-                  borderRadius: "50%",
-                  background: bg,
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  textDecoration: "none",
-                  transition: "opacity 0.2s, transform 0.2s",
-                  flexShrink: 0,
-                }}
-                onMouseEnter={(e) => {
-                  const el = e.currentTarget as HTMLAnchorElement
-                  el.style.opacity = "0.85"
-                  el.style.transform = "scale(1.05)"
-                }}
-                onMouseLeave={(e) => {
-                  const el = e.currentTarget as HTMLAnchorElement
-                  el.style.opacity = "1"
-                  el.style.transform = "scale(1)"
-                }}
-              >
-                {content}
-              </a>
-            ))}
-          </div>
-        </div>
       </div>
 
       <style>{`
         @media (max-width: 1024px) {
           .signup-grid {
-            grid-template-columns: 120px 1fr auto !important;
+            grid-template-columns: 120px 1fr !important;
             gap: 16px !important;
           }
         }
@@ -303,5 +212,29 @@ export function EmailSignup() {
       `}</style>
     </section>
     </>
+  )
+}
+
+export function EmailSignup() {
+  return (
+    <section
+      aria-label="Say hello"
+      className="px-4 py-8 text-center"
+      style={{ backgroundColor: "white", borderTop: "1px solid var(--color-border)", borderBottom: "1px solid var(--color-border)" }}
+    >
+      <a
+        href={`mailto:${CONTACT_EMAIL}`}
+        className="focus-ring inline-flex items-center gap-3 rounded-full"
+        style={{ fontFamily: "var(--font-montserrat)", fontSize: "14px", fontWeight: 700, color: "var(--color-ink)" }}
+      >
+        <span
+          className="flex h-9 w-9 items-center justify-center rounded-full"
+          style={{ backgroundColor: "var(--color-coral-ink)", color: "white" }}
+        >
+          <Mail className="h-4 w-4" aria-hidden />
+        </span>
+        Say hello: {CONTACT_EMAIL}
+      </a>
+    </section>
   )
 }

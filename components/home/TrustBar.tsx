@@ -9,11 +9,6 @@ const ITEMS = [
     title: "PACKED WITH CARE",
     desc: "Your order is packed with extra love!",
   },
-  {
-    icon: "🚚",
-    title: "SHIPPED WITH SMILES",
-    desc: "Fast, reliable shipping straight to you!",
-  },
 ]
 
 export function TrustBar() {

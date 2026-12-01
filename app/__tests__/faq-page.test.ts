@@ -72,17 +72,10 @@ describe("FAQ page", () => {
     expect(page).toContain("clear and high quality")
   })
 
-  it("links the contact form to /contact and the social accounts already used on the home page", () => {
+  it("links the contact form to /contact", () => {
     const links = tags(render(true), "a")
     const hrefs = links.map((a) => attr(a, "href"))
-    expect(hrefs).toEqual(
-      expect.arrayContaining([
-        "/contact",
-        "https://facebook.com/honeybeedesigns",
-        "https://instagram.com/honeybeedesigns",
-        "https://tiktok.com/@honeybeedesigns",
-      ]),
-    )
+    expect(hrefs).toContain("/contact")
     for (const a of links) expect(attr(a, "class")?.split(" ")).toContain("focus-ring")
   })
 
