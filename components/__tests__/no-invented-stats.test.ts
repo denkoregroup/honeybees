@@ -37,7 +37,7 @@ describe("no invented statistics", () => {
 
   it("leaves the trust bar with one filled column per item and no blank one", () => {
     const html = renderToStaticMarkup(createElement(TrustBar))
-    expect(html).toContain("grid-template-columns:repeat(3, 1fr)")
-    expect(html.match(/<p /g)).toHaveLength(6) // a title and a description in each of the three columns
+    expect(html).toContain("grid-template-columns:repeat(2, 1fr)")
+    expect(html.match(/<p /g)).toHaveLength(4) // a title and a description in each of the two columns
   })
 })

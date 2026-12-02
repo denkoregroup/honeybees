@@ -149,7 +149,7 @@ describe("PDP with an 'Other' color", () => {
     const html = render({ Color: "Other" }, withOther)
     expect(html).toContain("Which color would you like?")
     expect(html).toMatch(/<input[^>]*id="requested-color"[^>]*maxLength="40"[^>]*placeholder="e\.g\. Forest green"/)
-    expect(html).toContain("We&#x27;ll confirm your color within 1 business day.")
+    expect(html).toContain("We&#x27;ll confirm your color within 1–2 business days.")
   })
 
   it("puts the text box directly under the Color row", () => {

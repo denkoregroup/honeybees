@@ -69,7 +69,7 @@ export function ContactForm() {
           Message sent!
         </p>
         <p className="text-[14px] text-[var(--color-secondary)]">
-          We&apos;ll get back to you within 1 business day.
+          We&apos;ll get back to you within 1–2 business days.
         </p>
         <button
           onClick={() => setStatus("idle")}

@@ -83,7 +83,7 @@ export function VariantPicker({ product, selection, onSelect, requestedColor, on
                   className="focus-ring min-h-[48px] w-full rounded-xl border-2 border-[var(--color-ink)] bg-white px-4 text-[16px] text-[var(--color-ink)] placeholder:text-[var(--color-secondary)]"
                 />
                 <p id="requested-color-note" className="mt-1.5 text-[13px] text-[var(--color-secondary)]">
-                  We&apos;ll confirm your color within 1 business day.
+                  We&apos;ll confirm your color within 1–2 business days.
                 </p>
               </div>
             )}

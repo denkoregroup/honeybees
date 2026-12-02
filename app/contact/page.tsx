@@ -1,5 +1,5 @@
 import type { Metadata } from "next"
-import { Mail, Clock, MapPin } from "lucide-react"
+import { Mail, MapPin } from "lucide-react"
 import { ContactForm } from "@/components/features/ContactForm"
 import { CONTACT_EMAIL } from "@/lib/site"
 
@@ -29,12 +29,7 @@ export default function ContactPage() {
             {
               Icon: Mail,
               title: "Email",
-              lines: [CONTACT_EMAIL, "We reply within 1 business day"],
-            },
-            {
-              Icon: Clock,
-              title: "Hours",
-              lines: ["Mon–Fri: 9am – 5pm EST", "Weekends: Closed"],
+              lines: [CONTACT_EMAIL, "We reply within 1–2 business days"],
             },
             {
               Icon: MapPin,
@@ -59,7 +54,7 @@ export default function ContactPage() {
             <p className="text-[14px] font-black text-[var(--color-coral-ink)]">CUSTOM ORDERS</p>
             <p className="mt-1 text-[13px] text-[var(--color-secondary)]">
               Looking for a fully custom design, bulk order, or team package? Use the form and
-              describe your vision — we&apos;ll send a quote within 24hrs.
+              describe your vision.
             </p>
           </div>
         </div>

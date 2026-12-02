@@ -33,9 +33,9 @@ describe("no free-shipping claim", () => {
     }
   })
 
-  it("leaves the trust bar with its three tagline items", () => {
+  it("leaves the trust bar with its two tagline items", () => {
     const html = renderToStaticMarkup(createElement(TrustBar))
-    for (const title of ["MADE WITH LOVE", "PACKED WITH CARE", "SHIPPED WITH SMILES"]) {
+    for (const title of ["MADE WITH LOVE", "PACKED WITH CARE"]) {
       expect(html).toContain(title)
     }
   })

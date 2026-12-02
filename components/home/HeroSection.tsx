@@ -1,11 +1,14 @@
 "use client"
 
 import Link from "next/link"
+import type { HeroProduct } from "./featured"
 
-// Set to true once Sarah provides the 7 hero images in /public/images/hero/
-const hasImages = false
+interface HeroSectionProps {
+  /** The first few live products; the desktop hero frames their photos. */
+  products: HeroProduct[]
+}
 
-export function HeroSection() {
+export function HeroSection({ products }: HeroSectionProps) {
   return (
     <>
     {/* Mobile (below md): no card, straight on cream */}
@@ -168,121 +171,30 @@ export function HeroSection() {
             minHeight: "380px",
           }}
         >
-          {hasImages ? (
-            <>
-              {/*
-               * Slot: tumbler
-               * File: /public/images/hero/tumbler.png
-               * Pink tumbler with sunflower design — center-left of collage
-               */}
-              <div
-                data-slot="tumbler"
-                className="absolute"
-                style={{ bottom: "10%", left: "20%", width: "160px", height: "200px" }}
-              >
-                {/* TODO: <img src="/images/hero/tumbler.png" alt="Custom tumbler" style={{ width: "100%", height: "100%", objectFit: "contain" }} /> */}
-              </div>
-
-              {/*
-               * Slot: pillow
-               * File: /public/images/hero/pillow.png
-               * White pillow with floral design — right side
-               */}
-              <div
-                data-slot="pillow"
-                className="absolute"
-                style={{ top: "10%", right: "12%", width: "140px", height: "140px" }}
-              >
-                {/* TODO: <img src="/images/hero/pillow.png" alt="Custom pillow" style={{ width: "100%", height: "100%", objectFit: "contain" }} /> */}
-              </div>
-
-              {/*
-               * Slot: keychain
-               * File: /public/images/hero/keychain.png
-               * Small keychain — right side, below pillow
-               */}
-              <div
-                data-slot="keychain"
-                className="absolute"
-                style={{ top: "55%", right: "10%", width: "80px", height: "100px" }}
-              >
-                {/* TODO: <img src="/images/hero/keychain.png" alt="Custom keychain" style={{ width: "100%", height: "100%", objectFit: "contain" }} /> */}
-              </div>
-
-              {/*
-               * Slot: mug
-               * File: /public/images/hero/mug.png
-               * Mug with custom design — lower center
-               */}
-              <div
-                data-slot="mug"
-                className="absolute"
-                style={{ bottom: "8%", left: "48%", width: "120px", height: "120px" }}
-              >
-                {/* TODO: <img src="/images/hero/mug.png" alt="Custom mug" style={{ width: "100%", height: "100%", objectFit: "contain" }} /> */}
-              </div>
-
-              {/*
-               * Slot: floral-left
-               * File: /public/images/hero/floral-left.png
-               * Floral/botanical illustration — left edge overlay
-               */}
-              <div
-                data-slot="floral-left"
-                className="absolute"
-                style={{ top: "0", left: "0", width: "120px", height: "200px" }}
-              >
-                {/* TODO: <img src="/images/hero/floral-left.png" alt="" aria-hidden style={{ width: "100%", height: "100%", objectFit: "contain" }} /> */}
-              </div>
-
-              {/*
-               * Slot: floral-right
-               * File: /public/images/hero/floral-right.png
-               * Floral illustration — bottom-right corner overlay
-               */}
-              <div
-                data-slot="floral-right"
-                className="absolute"
-                style={{ bottom: "0", right: "0", width: "120px", height: "160px" }}
-              >
-                {/* TODO: <img src="/images/hero/floral-right.png" alt="" aria-hidden style={{ width: "100%", height: "100%", objectFit: "contain" }} /> */}
-              </div>
-
-              {/*
-               * Slot: floral-top-right
-               * File: /public/images/hero/floral-top-right.png
-               * Small floral sprig — top-right accent
-               */}
-              <div
-                data-slot="floral-top-right"
-                className="absolute"
-                style={{ top: "0", right: "0", width: "80px", height: "80px" }}
-              >
-                {/* TODO: <img src="/images/hero/floral-top-right.png" alt="" aria-hidden style={{ width: "100%", height: "100%", objectFit: "contain" }} /> */}
-              </div>
-            </>
-          ) : (
-            /* Placeholder shown until Sarah provides images */
-            <div
-              className="flex flex-col items-center justify-center rounded-2xl text-center"
-              style={{
-                width: "90%",
-                height: "380px",
-                gap: "8px",
-              }}
-            >
-              <span style={{ fontSize: "48px" }}>🐝</span>
-              <p style={{ fontFamily: "var(--font-montserrat)", fontWeight: 600, fontSize: "14px", color: "var(--color-black)" }}>
-                Product photos coming from Sarah!
-              </p>
-              <p style={{ fontFamily: "var(--font-inter)", fontSize: "11px", color: "var(--color-gray)" }}>
-                7 image slots ready
-              </p>
-              <p style={{ fontFamily: "var(--font-inter)", fontSize: "11px", color: "var(--color-gray)" }}>
-                tumbler · pillow · keychain · mug · 3 florals
-              </p>
-            </div>
-          )}
+          <ul className="flex items-center justify-center" style={{ gap: "20px", padding: "0 24px", margin: 0, listStyle: "none" }}>
+            {products.map((p, i) => (
+              <li key={p.id} style={{ marginTop: i % 2 === 0 ? "0" : "48px" }}>
+                <Link
+                  href={`/shop/${p.collections[0]?.handle ?? "shop"}/${p.handle}`}
+                  className="focus-ring block"
+                  style={{
+                    width: "clamp(110px, 14vw, 170px)",
+                    padding: "8px",
+                    backgroundColor: "white",
+                    borderRadius: "12px",
+                    boxShadow: "0 6px 18px rgba(0,0,0,0.12)",
+                  }}
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={p.featuredImage.url}
+                    alt={p.title}
+                    className="block aspect-[4/5] w-full rounded-lg object-cover"
+                  />
+                </Link>
+              </li>
+            ))}
+          </ul>
 
           {/* Floating circle badge — top right */}
           <div

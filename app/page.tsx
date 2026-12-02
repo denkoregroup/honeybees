@@ -7,6 +7,7 @@ import { PromoBanners } from "@/components/home/PromoBanners"
 import { HowItWorks } from "@/components/home/HowItWorks"
 import { ShopCollections } from "@/components/home/ShopCollections"
 import { EmailSignup } from "@/components/home/EmailSignup"
+import { heroProducts } from "@/components/home/featured"
 import { getCategoryTiles, getShopCollectionTiles } from "@/components/home/collection-tiles"
 import { getProducts } from "@/lib/storefront"
 
@@ -26,7 +27,7 @@ export default async function HomePage() {
 
   return (
     <>
-      <HeroSection />
+      <HeroSection products={heroProducts(featured.items)} />
       <TrustBar />
       <CategoryGrid tiles={categoryTiles} />
       <FeaturedProducts products={featured.items} />

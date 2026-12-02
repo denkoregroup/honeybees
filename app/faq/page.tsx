@@ -14,13 +14,6 @@ export const metadata: Metadata = {
 
 const linkClass = "focus-ring font-semibold text-[var(--color-coral-ink)] underline underline-offset-2"
 
-// The social URLs already used by the home page's EmailSignup.
-const SOCIAL = [
-  { label: "Facebook", href: "https://facebook.com/honeybeedesigns" },
-  { label: "Instagram", href: "https://instagram.com/honeybeedesigns" },
-  { label: "TikTok", href: "https://tiktok.com/@honeybeedesigns" },
-]
-
 function List({ items }: { items: string[] }) {
   return (
     <ul className="mt-2 list-disc space-y-1 pl-5">
@@ -86,25 +79,13 @@ const QUESTIONS = [
   {
     title: "Where can I contact you?",
     content: (
-      <>
-        <p>You can message us through:</p>
-        <ul className="mt-2 list-disc space-y-1 pl-5">
-          {SOCIAL.map(({ label, href }) => (
-            <li key={label}>
-              <a href={href} className={linkClass}>
-                {label}
-              </a>
-            </li>
-          ))}
-          <li>
-            Our{" "}
-            <Link href="/contact" className={linkClass}>
-              website contact form
-            </Link>
-          </li>
-        </ul>
-        <p className="mt-2">We&apos;re always happy to help!</p>
-      </>
+      <p>
+        You can message us through our{" "}
+        <Link href="/contact" className={linkClass}>
+          website contact form
+        </Link>
+        . We&apos;re always happy to help!
+      </p>
     ),
   },
 ]
