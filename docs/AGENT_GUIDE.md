@@ -41,39 +41,35 @@ This file adds what's specific to this repo. Read `AGENTS.md` and the README fir
 - The home page collection tiles are live data, so the home page fails if Shopify is down. Decide
   the failure behavior in #24.
 
-## Queue snapshot (Nov 24, 2026; check GitHub before acting)
+## Queue snapshot (Dec 2, 2026; check GitHub before acting)
 
-Main was `eb3fcb6` with no open PRs and about 326 tests passing. David picks the order.
+Main was `38e26d6` (merge of #83) with no open PRs. The roadmap, #76, sets the order.
 
-1. Desktop hero placeholder still says "Product photos coming from Sarah!". Waiting on photos, or
-   use real Shopify product images.
-2. #24 Launch readiness (SEO, accessibility, failure states). Labelled `refine-before-starting`:
-   refine first.
-3. #21 Live products everywhere. The issue text may be stale (pages already read from
-   `lib/storefront`); verify what's left first.
-4. #34 leftovers (ops): Resend sender domain, custom domain, set `NEXT_PUBLIC_SITE_URL` and
-   `CONTACT_EMAIL` explicitly. Rate limiting stays deferred.
-5. #32 leftovers: Terms, Shipping and Refund policies must be created in Shopify admin (only a
-   Privacy Policy exists). The FAQ link waits on #25.
-6. Copy to verify with the client (through David): product page shipping and returns lines,
-   TrustBar shipping line, about story, footer payment logos, contact response-time promises.
+**Agent lane, in order:**
 
-Drift found Nov 24: #41 (next/image blocks Shopify images) is still open, but `next.config.ts`
-already allows `cdn.shopify.com` and `test/next-config.test.ts` covers it. Likely closable once a
-preview shows product photos.
+1. This docs refresh (#85).
+2. #29 End-to-end tests for pages and cart. *Refine first*: comment a plan on the issue, no code.
+3. Copy update after Sarah answers #74 (one small PR).
+4. After launch only: #70, #23, #33, #12 (all *refine first*), #13 (blocked).
 
-**Launch cutover (deferred on purpose):** #43, #44, #45, #46, #17, #18, #59. David also removes
-`SHOPIFY_STOREFRONT_API_URL` from both Vercel projects.
+**Done since Nov 24:** launch readiness (#67, #68, #69, #71, #72, #73), FAQ (#75), housekeeping
+(#77), Shopify failure logging and the integration-lessons log (#78), contact address and sender
+(#82), unconfirmed claims removed and hero photos live (#83), launch runbook `LAUNCH_CUTOVER.md`
+(#84).
 
-**Shopify admin, no code (David or with his approval):** remove Decals and Keychains from Turtley
-Coasters; unpublish about 136 empty collections; publish the Turtley Mama Coasters draft; check the
-Kids Small Sweatshirt $20 price; "Turtley Apparel" vs "Apparel" possible duplicate; "Car Coasters"
-is empty; the privacy policy has an empty "opt out here" link and a Gmail contact address.
+**Open issues whose PRs merged (David closes):** #79 and #80 (all items done), #81 (code done;
+waits on verifying `honeybeedesigns.shop` in Resend). #41 is likely closable once a preview shows
+product photos; `next.config.ts` already allows `cdn.shopify.com`.
 
-**Waiting on the client:** product photos, color list and size charts, a note on custom colors,
-confirmation of shipping times, returns and the about story.
+**Waiting on David:** check the new hero and product photos on a preview of main; verify the
+domain in Resend; launch cutover following `docs/LAUNCH_CUTOVER.md` (#17, #18, #43, #44, #46, #59,
+and removing `SHOPIFY_STOREFRONT_API_URL` from both Vercel projects; DNS can take up to 48 hours,
+so start well before Dec 8); Shopify admin cleanup and policies; #22 (choose an error tracker and
+sampling rule); #36 leftovers (delete merged and stray branches).
 
-**After launch:** #25, #29, #23, #22, #36, #33, #13, #12.
+**Waiting on the client (#74):** contact email, returns wording, turnaround, reply time, hours,
+social links, brand rose colour, design uploads, hero photos, color list and size charts. The code
+already follows her own copy where it exists.
 
 This repo is public: keep this file free of tokens, store credentials, customer data and anything
 the client wouldn't want published.
