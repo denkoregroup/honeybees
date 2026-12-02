@@ -176,7 +176,7 @@ Notes:
 - The first two are required: without them the app won't start and a build fails ([README](../README.md)). Previews and CI build against the live store, so they need these too.
 - Token type: the code accepts `private` or `public` and assumes `private` if it's unset. CI uses `public`, and David says Vercel does too (Dec 1). See "Decision: private token".
 - `SHOPIFY_STOREFRONT_API_VERSION` has a default in the code. Leave it unset unless you mean to change it.
-- `CONTACT_EMAIL` and `NEXT_PUBLIC_SITE_URL` have defaults in the code, but [#34](https://github.com/denkoregroup/honeybees/issues/34) says to set them explicitly. The `CONTACT_EMAIL` default is a `honeybeedesigns.com` address, a domain [#81](https://github.com/denkoregroup/honeybees/issues/81) says Sarah doesn't appear to own. [#81](https://github.com/denkoregroup/honeybees/issues/81) also moves the sender to `noreply@honeybeedesigns.shop`; until it merges, the code still sends from `honeybeedesigns.com`.
+- `CONTACT_EMAIL` and `NEXT_PUBLIC_SITE_URL` have defaults in the code, but [#34](https://github.com/denkoregroup/honeybees/issues/34) says to set them explicitly. Once [#81](https://github.com/denkoregroup/honeybees/issues/81) is merged, the `CONTACT_EMAIL` default is Sarah's Gmail and the form sends from `noreply@honeybeedesigns.shop`. Before that, both use `honeybeedesigns.com`, a domain Sarah doesn't appear to own.
 - `NEXT_PUBLIC_SITE_URL` is read at build time: redeploy after changing it.
 - A Vercel env var change only applies to new deployments.
 
