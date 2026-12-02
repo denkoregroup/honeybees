@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import { Mail, Clock, MapPin } from "lucide-react"
 import { ContactForm } from "@/components/features/ContactForm"
+import { CONTACT_EMAIL } from "@/lib/site"
 
 export const metadata: Metadata = {
   title: "Contact Us",
@@ -28,7 +29,7 @@ export default function ContactPage() {
             {
               Icon: Mail,
               title: "Email",
-              lines: ["hello@honeybeedesigns.com", "We reply within 1 business day"],
+              lines: [CONTACT_EMAIL, "We reply within 1 business day"],
             },
             {
               Icon: Clock,

@@ -1,6 +1,7 @@
 "use client"
 
 import { useState } from "react"
+import { CONTACT_EMAIL } from "@/lib/site"
 
 const SOCIAL = [
   {
@@ -29,7 +30,7 @@ const SOCIAL = [
   },
   {
     label: "Email",
-    href: "mailto:hello@honeybeedesigns.com",
+    href: `mailto:${CONTACT_EMAIL}`,
     bg: "var(--color-coral-ink)",
     content: <span style={{ color: "white", fontSize: "16px" }}>✉</span>,
   },
