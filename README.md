@@ -24,6 +24,7 @@ Open http://localhost:3000. Create `.env.local` first:
 - `lib/`: the server-only Shopify layer (`storefront/`) and shared helpers
 - `store/`: cart UI state
 - `docs/`: architecture notes, the agent guide and Shopify integration lessons
+- [docs/LAUNCH_CUTOVER.md](docs/LAUNCH_CUTOVER.md): the ordered launch-day checklist
 
 Shopify is the source of truth for products, collections and the cart; checkout is Shopify-hosted. How it fits together is in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
