@@ -144,6 +144,8 @@ export function CategoryGrid({ tiles }: { tiles: CollectionTile[] }) {
           className="no-scrollbar"
           style={{
             display: "flex",
+            // "safe": centered while the tiles fit, scrolls from the left once there are too many
+            justifyContent: "safe center",
             overflowX: "auto",
             gap: "12px",
             padding: "0 24px 16px",
