@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest"
+import { describe, expect, it, vi } from "vitest"
 import nextConfig from "../next.config"
 
 describe("next.config images", () => {
@@ -12,5 +12,22 @@ describe("next.config images", () => {
 
   it("has no deprecated catch-all image domains", () => {
     expect(nextConfig.images?.domains).toBeUndefined()
+  })
+})
+
+describe("next.config test proxy", () => {
+  // It lets a request redirect the server's outgoing fetches, so it must stay off outside the e2e tests.
+  it.each([
+    ["development", undefined, false],
+    ["development", "0", false],
+    ["production", undefined, false],
+    ["production", "1", false],
+    ["development", "1", true],
+  ])("NODE_ENV=%s, E2E_TEST_PROXY=%s: on is %s", async (nodeEnv, flag, on) => {
+    vi.stubEnv("NODE_ENV", nodeEnv)
+    vi.stubEnv("E2E_TEST_PROXY", flag)
+    vi.resetModules()
+    const { default: config } = await import("../next.config")
+    expect(config.experimental?.testProxy ?? false).toBe(on)
   })
 })
