@@ -17,6 +17,8 @@ Open http://localhost:3000. Create `.env.local` first:
 
 `pnpm lint` and `pnpm test` run the checks. CI also runs `pnpm build`.
 
+`pnpm e2e` runs the browser tests against made-up data, with no store or secrets: see [docs/TESTING.md](docs/TESTING.md).
+
 ## Where things are
 
 - `app/`: pages and API routes

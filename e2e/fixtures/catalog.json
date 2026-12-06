@@ -1,0 +1,107 @@
+{
+  "policies": {
+    "privacyPolicy": { "title": "Fake Privacy Policy", "url": "https://e2e-fake-store.invalid/policies/privacy" },
+    "termsOfService": null,
+    "refundPolicy": null,
+    "shippingPolicy": null
+  },
+  "collections": [
+    {
+      "id": "gid://shopify/Collection/1",
+      "title": "Fake Apparel Collection",
+      "handle": "apparel-1",
+      "description": "Placeholder apparel for tests.",
+      "descriptionHtml": "<p>Placeholder apparel for tests.</p>",
+      "image": null
+    },
+    {
+      "id": "gid://shopify/Collection/2",
+      "title": "Fake Test Collection",
+      "handle": "e2e-fake-collection",
+      "description": "Placeholder items for tests.",
+      "descriptionHtml": "<p>Placeholder items for tests.</p>",
+      "image": { "url": "https://cdn.shopify.com/s/files/e2e-fake/collection.png", "altText": null, "width": 800, "height": 800 }
+    }
+  ],
+  "products": [
+    {
+      "id": "gid://shopify/Product/1",
+      "title": "Fake Test Tumbler",
+      "handle": "e2e-fake-tumbler",
+      "tags": [],
+      "availableForSale": true,
+      "featuredImage": { "url": "https://cdn.shopify.com/s/files/e2e-fake/tumbler.png", "altText": null, "width": 800, "height": 800 },
+      "priceRange": {
+        "minVariantPrice": { "amount": "11.11", "currencyCode": "USD" },
+        "maxVariantPrice": { "amount": "22.22", "currencyCode": "USD" }
+      },
+      "compareAtPriceRange": {
+        "minVariantPrice": { "amount": "0.0", "currencyCode": "USD" },
+        "maxVariantPrice": { "amount": "0.0", "currencyCode": "USD" }
+      },
+      "collections": { "nodes": [{ "id": "gid://shopify/Collection/2", "title": "Fake Test Collection", "handle": "e2e-fake-collection" }] },
+      "description": "A placeholder tumbler that does not exist.",
+      "descriptionHtml": "<p>A placeholder tumbler that does not exist.</p>",
+      "images": { "nodes": [{ "url": "https://cdn.shopify.com/s/files/e2e-fake/tumbler.png", "altText": null, "width": 800, "height": 800 }] },
+      "options": [{ "name": "Size", "optionValues": [{ "name": "Small" }, { "name": "Large" }] }],
+      "variants": {
+        "nodes": [
+          {
+            "id": "gid://shopify/ProductVariant/11",
+            "title": "Small",
+            "availableForSale": true,
+            "price": { "amount": "11.11", "currencyCode": "USD" },
+            "compareAtPrice": null,
+            "selectedOptions": [{ "name": "Size", "value": "Small" }],
+            "image": null
+          },
+          {
+            "id": "gid://shopify/ProductVariant/12",
+            "title": "Large",
+            "availableForSale": true,
+            "price": { "amount": "22.22", "currencyCode": "USD" },
+            "compareAtPrice": null,
+            "selectedOptions": [{ "name": "Size", "value": "Large" }],
+            "image": null
+          }
+        ],
+        "pageInfo": { "hasNextPage": false, "endCursor": null }
+      }
+    },
+    {
+      "id": "gid://shopify/Product/2",
+      "title": "Fake Test Shirt",
+      "handle": "e2e-fake-shirt",
+      "tags": [],
+      "availableForSale": true,
+      "featuredImage": { "url": "https://cdn.shopify.com/s/files/e2e-fake/shirt.png", "altText": null, "width": 800, "height": 800 },
+      "priceRange": {
+        "minVariantPrice": { "amount": "33.33", "currencyCode": "USD" },
+        "maxVariantPrice": { "amount": "33.33", "currencyCode": "USD" }
+      },
+      "compareAtPriceRange": {
+        "minVariantPrice": { "amount": "0.0", "currencyCode": "USD" },
+        "maxVariantPrice": { "amount": "0.0", "currencyCode": "USD" }
+      },
+      "collections": { "nodes": [{ "id": "gid://shopify/Collection/1", "title": "Fake Apparel Collection", "handle": "apparel-1" }] },
+      "description": "A placeholder shirt that does not exist.",
+      "descriptionHtml": "<p>A placeholder shirt that does not exist.</p>",
+      "images": { "nodes": [{ "url": "https://cdn.shopify.com/s/files/e2e-fake/shirt.png", "altText": null, "width": 800, "height": 800 }] },
+      "options": [{ "name": "Title", "optionValues": [{ "name": "Default Title" }] }],
+      "variants": {
+        "nodes": [
+          {
+            "id": "gid://shopify/ProductVariant/21",
+            "title": "Default Title",
+            "availableForSale": true,
+            "price": { "amount": "33.33", "currencyCode": "USD" },
+            "compareAtPrice": null,
+            "selectedOptions": [{ "name": "Title", "value": "Default Title" }],
+            "image": null
+          }
+        ],
+        "pageInfo": { "hasNextPage": false, "endCursor": null }
+      }
+    }
+  ]
+}

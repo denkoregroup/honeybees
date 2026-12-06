@@ -20,6 +20,7 @@ This file adds what's specific to this repo. Read `AGENTS.md` and the README fir
 | Lint | `pnpm lint` | yes |
 | Tests | `pnpm test` | yes |
 | Types | `pnpm exec tsc --noEmit` | yes |
+| E2E | `pnpm e2e` | yes, with the preinstalled Chromium (never run `playwright install` there); see `docs/TESTING.md` |
 | Build | `pnpm build` | **no**: `next/font/google` can't reach Google Fonts. CI (`.github/workflows/ci.yml`) and Vercel previews build it. Say so in every PR. |
 
 ## Live systems and approval
