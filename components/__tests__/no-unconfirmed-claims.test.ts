@@ -24,6 +24,7 @@ const REMOVED = [
   /Product photos coming from Sarah/i,
   /image slots ready/i,
   /(facebook|instagram|tiktok|pinterest)\.com/i,
+  /\bupload/i, // the contact form takes no files, so the site says "send" (#74)
 ]
 
 function sourceFiles(dir: string): string[] {

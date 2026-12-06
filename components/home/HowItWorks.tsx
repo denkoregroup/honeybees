@@ -8,8 +8,8 @@ const STEPS = [
   },
   {
     number: 2,
-    emoji: "☁️",
-    label: "UPLOAD YOUR IMAGE OR DESIGN AT CHECKOUT",
+    emoji: "✉️",
+    label: "EMAIL US YOUR IMAGE OR DESIGN",
   },
   {
     number: 3,

@@ -48,7 +48,7 @@ const QUESTIONS = [
     title: "Do you offer custom orders?",
     content: (
       <p>
-        Yes! We love custom orders. You can upload your own design, inspiration photo, logo or idea and we&apos;ll
+        Yes! We love custom orders. You can send us your own design, inspiration photo, logo or idea and we&apos;ll
         help bring it to life.
       </p>
     ),

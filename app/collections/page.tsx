@@ -77,7 +77,7 @@ export default async function CollectionsPage() {
           Any name, any photo, any design — we make it happen.
         </p>
         <div className="mt-6 flex flex-wrap justify-center gap-4 text-[13px] text-gray-300">
-          {["Custom names & text", "Photo uploads", "Any occasion", "Made with love"].map((item) => (
+          {["Custom names & text", "Your own photos", "Any occasion", "Made with love"].map((item) => (
             <span key={item} className="flex items-center gap-1.5">
               <span className="text-[var(--color-coral)]" aria-hidden>
                 ✓
