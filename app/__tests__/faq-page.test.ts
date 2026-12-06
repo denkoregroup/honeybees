@@ -68,7 +68,7 @@ describe("FAQ page", () => {
     for (const method of ["Sublimation printing", "DTF (Direct To Film)", "UV DTF", "Custom vinyl & decals"]) expect(page).toContain(method)
     for (const brand of ["Comfort Colors", "Gildan", "Bella Canvas", "Next Level", "Jerzees"]) expect(page).toContain(brand)
     expect(page).toContain("depending on product availability and style")
-    expect(page).toContain("upload your own design, inspiration photo, logo or idea")
+    expect(page).toContain("send us your own design, inspiration photo, logo or idea")
     expect(page).toContain("clear and high quality")
   })
 
