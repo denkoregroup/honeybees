@@ -17,13 +17,7 @@ const nextConfig: NextConfig = {
   },
 };
 
-// Sentry's build wrapper uploads source maps, which only a build needs. In `next dev` it also changes how
-// the server resolves error stack frames: Next then fetches them from its own dev server, and the e2e
-// fixtures reject that request as one they don't know (the Shopify outage test).
-const withSentry = (config: NextConfig): NextConfig =>
-  process.env.NODE_ENV === "development" ? config : withSentryConfig(config, sentryBuildOptions);
-
-const sentryBuildOptions: Parameters<typeof withSentryConfig>[1] = {
+export default withSentryConfig(nextConfig, {
   // For all available options, see:
   // https://docs.sentry.io/platforms/javascript/guides/nextjs/sourcemaps/uploading/bundler-plugin-options/
 
@@ -59,6 +53,4 @@ const sentryBuildOptions: Parameters<typeof withSentryConfig>[1] = {
       removeDebugLogging: true,
     },
   },
-}
-
-export default withSentry(nextConfig)
+});

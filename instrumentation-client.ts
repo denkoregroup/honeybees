@@ -3,12 +3,13 @@
 // https://docs.sentry.io/platforms/javascript/guides/nextjs/
 
 import * as Sentry from "@sentry/nextjs";
-import { SENTRY_DSN, sentryDataCollection, sentryEnabled } from "./lib/sentry-options";
+import { SENTRY_DSN, SENTRY_ENABLED, sentryDataCollection } from "./lib/sentry-options";
 
-Sentry.init({
-  dsn: SENTRY_DSN,
-  enabled: sentryEnabled,
-  dataCollection: sentryDataCollection,
-});
+if (SENTRY_ENABLED) {
+  Sentry.init({
+    dsn: SENTRY_DSN,
+    dataCollection: sentryDataCollection,
+  });
+}
 
 export const onRouterTransitionStart = Sentry.captureRouterTransitionStart;

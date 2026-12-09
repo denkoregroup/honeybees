@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from "vitest"
+import { afterEach, describe, expect, it, vi } from "vitest"
 import { sentryDataCollection } from "../sentry-options"
 
 // The cart cookie holds the cart's secret key, the contact form holds a customer's name and email, and
@@ -17,17 +17,32 @@ describe("Sentry data collection", () => {
   })
 })
 
-// `next dev` (a laptop, the e2e tests) must not send events: the e2e fixtures reject unknown requests,
-// and deliberate test failures would use up the free quota.
-describe("Sentry enabled", () => {
-  it.each([
-    ["development", false],
-    ["test", false],
-    ["production", true],
-  ])("NODE_ENV=%s: %s", async (nodeEnv, enabled) => {
-    vi.stubEnv("NODE_ENV", nodeEnv)
+// The e2e run sets NEXT_PUBLIC_E2E so its fake outages never reach the real Sentry project.
+describe("Sentry on and off", () => {
+  afterEach(() => {
+    vi.unstubAllEnvs()
     vi.resetModules()
-    const { sentryEnabled } = await import("../sentry-options")
-    expect(sentryEnabled).toBe(enabled)
+  })
+
+  it("is on by default", async () => {
+    expect((await import("../sentry-options")).SENTRY_ENABLED).toBe(true)
+  })
+
+  it("is off under next dev", async () => {
+    vi.stubEnv("NODE_ENV", "development")
+    vi.resetModules()
+    expect((await import("../sentry-options")).SENTRY_ENABLED).toBe(false)
+  })
+
+  it("is on in production builds", async () => {
+    vi.stubEnv("NODE_ENV", "production")
+    vi.resetModules()
+    expect((await import("../sentry-options")).SENTRY_ENABLED).toBe(true)
+  })
+
+  it("is off when the browser tests ask", async () => {
+    vi.stubEnv("NEXT_PUBLIC_E2E", "1")
+    vi.resetModules()
+    expect((await import("../sentry-options")).SENTRY_ENABLED).toBe(false)
   })
 })

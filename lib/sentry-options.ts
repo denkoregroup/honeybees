@@ -9,6 +9,14 @@ import type * as Sentry from "@sentry/nextjs"
 export const SENTRY_DSN =
   "https://8a2844f6f7c6d8af721f8bdddb26a53a@o4512569893847040.ingest.us.sentry.io/4512569895223296"
 
+/**
+ * The browser tests (docs/TESTING.md) set this so Sentry is never started: their made-up Shopify outage
+ * would otherwise land in the real Sentry project, and the tests fail on any request they don't expect.
+ * NEXT_PUBLIC_ so the browser build sees it too. `next dev` (a laptop) never reports either, so local testing
+ * doesn't use up the free event allowance.
+ */
+export const SENTRY_ENABLED = process.env.NEXT_PUBLIC_E2E !== "1" && process.env.NODE_ENV !== "development"
+
 export const sentryDataCollection: NonNullable<NonNullable<Parameters<typeof Sentry.init>[0]>["dataCollection"]> = {
   userInfo: false,
   cookies: false,
@@ -22,10 +30,3 @@ export const sentryDataCollection: NonNullable<NonNullable<Parameters<typeof Sen
   databaseQueryData: false,
   queues: false,
 }
-
-/**
- * Only production builds (the live site and Vercel previews) send events. `next dev` runs on
- * David's laptop and in the e2e tests, where deliberate failures would otherwise fill the free
- * 5,000-events-a-month quota, and the e2e fixtures reject any request they don't know.
- */
-export const sentryEnabled = process.env.NODE_ENV === "production"
