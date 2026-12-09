@@ -32,7 +32,7 @@ Per product: 20 images and 10 collections. The first 100 variants come with the 
 
 ## Where Shopify failures show up
 
-Server logs go to Vercel's runtime logs: project `honeybees` in the `denkoregroup` team, Logs tab. Search `[shopify]`. That is the only error tracker for now; choosing a dedicated one is the open question in #22.
+Server logs go to Vercel's runtime logs: project `honeybees` in the `denkoregroup` team, Logs tab. Search `[shopify]`. The same failures also go to Sentry (errors only, not under `next dev` or the browser tests): each failed Storefront request and cart user error is tagged with `operation` and `status`, and failed page requests and root layout errors are sent too. Sentry gets no cookies, headers, request bodies or user details (`lib/sentry-options.ts`). Contact-form errors, rejected cart input and the `[footer]` line below are not sent; they stay in Vercel's logs only.
 
 | Log line | Meaning |
 | --- | --- |

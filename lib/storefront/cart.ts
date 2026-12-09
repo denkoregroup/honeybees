@@ -2,6 +2,7 @@ import "server-only"
 
 import { cartRequest } from "./client"
 import { ShopifyApiError } from "./errors"
+import { reportShopifyError } from "./report"
 import type { Cart } from "./types"
 
 // Fields checked against the Storefront API reference for the API version in use (Cart, CartLine,
@@ -136,7 +137,9 @@ function unwrap(operation: string, payload: MutationPayload): StoredCart {
   if (payload.userErrors.length > 0 || !payload.cart) {
     const codes = payload.userErrors.map((e) => e.code).join(",")
     console.error(`[shopify] ${operation} returned user errors`, { codes })
-    throw new ShopifyApiError(operation, `user errors: ${codes}`)
+    const error = new ShopifyApiError(operation, `user errors: ${codes}`)
+    reportShopifyError(error)
+    throw error
   }
   return normalizeCart(payload.cart)
 }
