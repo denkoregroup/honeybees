@@ -31,7 +31,7 @@ Not done until answered. Steps 14 and 21 depend on the first two.
 ## Before the switch
 
 - [ ] **1. Confirm the one correct Vercel project** (David, [#17](https://github.com/denkoregroup/honeybees/issues/17))
-  - Where: Vercel dashboard, project `honeybees` in the `davids-projects` team. [AGENT_GUIDE](AGENT_GUIDE.md) says a second project, `honeybeedesigns`, lives in another team.
+  - Where: Vercel dashboard, project `honeybees` in the `denkoregroup` team. [AGENT_GUIDE](AGENT_GUIDE.md) says a second project, `honeybeedesigns`, lives in another team.
   - Do: on the other project, Settings > Git > Disconnect (or delete the project).
   - Done when: only the `honeybees` project builds this repo.
 
