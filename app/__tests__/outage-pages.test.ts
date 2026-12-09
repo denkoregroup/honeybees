@@ -7,10 +7,19 @@ vi.mock("@/lib/storefront", () => {
   throw new Error("the outage pages must not import lib/storefront")
 })
 
+// global-error reports to Sentry from an effect, which the plain function calls below never run: run it
+// as soon as it is registered.
+const captureException = vi.hoisted(() => vi.fn())
+vi.mock("@sentry/nextjs", () => ({ captureException }))
+vi.mock("react", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("react")>()),
+  useEffect: (effect: () => void) => effect(),
+}))
+
 // What Next passes in production for a Server Component failure: a generic message and a digest.
 const error = Object.assign(new Error("Shopify getProducts failed: 503 Service Unavailable"), { digest: "123456" })
 
-/** The first element of the given type in a rendered tree (the error pages are plain functions without hooks). */
+/** The first element of the given type in a rendered tree (the error pages are plain functions; the only hook, useEffect, is mocked above). */
 function find(node: ReactNode, type: string): ReactElement<{ onClick?: () => void; children?: ReactNode }> | undefined {
   if (Array.isArray(node)) {
     for (const child of node) {
@@ -60,6 +69,13 @@ describe("root layout error (app/global-error.tsx)", () => {
     expect(html).toContain("HoneyBee Designs will be back soon")
     expect(html).not.toContain("Shopify")
     expect(html).not.toContain(error.digest)
+  })
+
+  it("reports the error to Sentry", async () => {
+    captureException.mockClear()
+    const { default: GlobalError } = await import("../global-error")
+    renderToStaticMarkup(createElement(GlobalError, { error, unstable_retry: () => {} }))
+    expect(captureException).toHaveBeenCalledWith(error)
   })
 
   it("has no links into the site, which shares the failing layout", async () => {
