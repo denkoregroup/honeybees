@@ -3,9 +3,10 @@
 // https://docs.sentry.io/platforms/javascript/guides/nextjs/
 
 import * as Sentry from "@sentry/nextjs";
-import { SENTRY_DSN, sentryDataCollection } from "./lib/sentry-options";
+import { SENTRY_DSN, sentryDataCollection, sentryEnabled } from "./lib/sentry-options";
 
 Sentry.init({
   dsn: SENTRY_DSN,
+  enabled: sentryEnabled,
   dataCollection: sentryDataCollection,
 });

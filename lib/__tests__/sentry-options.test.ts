@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest"
+import { describe, expect, it, vi } from "vitest"
 import { sentryDataCollection } from "../sentry-options"
 
 // The cart cookie holds the cart's secret key, the contact form holds a customer's name and email, and
@@ -14,5 +14,20 @@ describe("Sentry data collection", () => {
 
   it("collects no HTTP bodies", () => {
     expect(sentryDataCollection.httpBodies).toEqual([])
+  })
+})
+
+// `next dev` (a laptop, the e2e tests) must not send events: the e2e fixtures reject unknown requests,
+// and deliberate test failures would use up the free quota.
+describe("Sentry enabled", () => {
+  it.each([
+    ["development", false],
+    ["test", false],
+    ["production", true],
+  ])("NODE_ENV=%s: %s", async (nodeEnv, enabled) => {
+    vi.stubEnv("NODE_ENV", nodeEnv)
+    vi.resetModules()
+    const { sentryEnabled } = await import("../sentry-options")
+    expect(sentryEnabled).toBe(enabled)
   })
 })

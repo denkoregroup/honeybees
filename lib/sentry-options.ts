@@ -22,3 +22,10 @@ export const sentryDataCollection: NonNullable<NonNullable<Parameters<typeof Sen
   databaseQueryData: false,
   queues: false,
 }
+
+/**
+ * Only production builds (the live site and Vercel previews) send events. `next dev` runs on
+ * David's laptop and in the e2e tests, where deliberate failures would otherwise fill the free
+ * 5,000-events-a-month quota, and the e2e fixtures reject any request they don't know.
+ */
+export const sentryEnabled = process.env.NODE_ENV === "production"
