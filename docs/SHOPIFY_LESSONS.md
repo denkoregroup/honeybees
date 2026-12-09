@@ -22,7 +22,7 @@ Problems hit while building this store on the Storefront API, and what fixed the
 
 **Async root layout.** The footer fetches the store policies, so it is an async server component inside the root layout. Tests that render it synchronously break; await it. Where: `components/layout/Footer.tsx`, `components/layout/__tests__/footer.test.ts` (PR #57).
 
-**Two Vercel statuses.** Each PR gets two statuses named "Vercel – honeybees". Ours links to the `davids-projects` team; the other belongs to a second team's project and fails on every PR. Filter by `target_url`. Where: `docs/AGENT_GUIDE.md`, Known traps.
+**Two Vercel statuses.** Each PR gets two statuses named "Vercel – honeybees". Ours links to the `denkoregroup` team (older ones say `davids-projects`); the other belongs to a second team's project and fails on every PR. Filter by `target_url`. Where: `docs/AGENT_GUIDE.md`, Known traps.
 
 ## Limits the code reads up to
 
@@ -32,7 +32,7 @@ Per product: 20 images and 10 collections. The first 100 variants come with the 
 
 ## Where Shopify failures show up
 
-Server logs go to Vercel's runtime logs: project `honeybees` in the `davids-projects` team, Logs tab. Search `[shopify]`. That is the only error tracker for now; choosing a dedicated one is the open question in #22.
+Server logs go to Vercel's runtime logs: project `honeybees` in the `denkoregroup` team, Logs tab. Search `[shopify]`. That is the only error tracker for now; choosing a dedicated one is the open question in #22.
 
 | Log line | Meaning |
 | --- | --- |
