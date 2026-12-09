@@ -9,6 +9,13 @@ import type * as Sentry from "@sentry/nextjs"
 export const SENTRY_DSN =
   "https://8a2844f6f7c6d8af721f8bdddb26a53a@o4512569893847040.ingest.us.sentry.io/4512569895223296"
 
+/**
+ * The browser tests (docs/TESTING.md) set this so Sentry is never started: their made-up Shopify outage
+ * would otherwise land in the real Sentry project, and the tests fail on any request they don't expect.
+ * NEXT_PUBLIC_ so the browser build sees it too.
+ */
+export const SENTRY_ENABLED = process.env.NEXT_PUBLIC_E2E !== "1"
+
 export const sentryDataCollection: NonNullable<NonNullable<Parameters<typeof Sentry.init>[0]>["dataCollection"]> = {
   userInfo: false,
   cookies: false,

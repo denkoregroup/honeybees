@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest"
+import { afterEach, describe, expect, it, vi } from "vitest"
 import { sentryDataCollection } from "../sentry-options"
 
 // The cart cookie holds the cart's secret key, the contact form holds a customer's name and email, and
@@ -14,5 +14,23 @@ describe("Sentry data collection", () => {
 
   it("collects no HTTP bodies", () => {
     expect(sentryDataCollection.httpBodies).toEqual([])
+  })
+})
+
+// The e2e run sets NEXT_PUBLIC_E2E so its fake outages never reach the real Sentry project.
+describe("Sentry on and off", () => {
+  afterEach(() => {
+    vi.unstubAllEnvs()
+    vi.resetModules()
+  })
+
+  it("is on by default", async () => {
+    expect((await import("../sentry-options")).SENTRY_ENABLED).toBe(true)
+  })
+
+  it("is off when the browser tests ask", async () => {
+    vi.stubEnv("NEXT_PUBLIC_E2E", "1")
+    vi.resetModules()
+    expect((await import("../sentry-options")).SENTRY_ENABLED).toBe(false)
   })
 })
