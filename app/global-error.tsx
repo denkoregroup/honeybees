@@ -1,11 +1,17 @@
 "use client"
 
 import "./globals.css"
+import * as Sentry from "@sentry/nextjs"
+import { useEffect } from "react"
 
 // Shown when the root layout itself fails. It replaces the root layout, so it brings its own <html>,
 // <body> and styles, and it must not load anything from Shopify. There is no contact link: every
 // other page shares the failing layout. Fonts fall back to the system's (next/font lives in the layout).
-export default function GlobalError({ unstable_retry }: { error: Error & { digest?: string }; unstable_retry: () => void }) {
+export default function GlobalError({ error, unstable_retry }: { error: Error & { digest?: string }; unstable_retry: () => void }) {
+  useEffect(() => {
+    Sentry.captureException(error)
+  }, [error])
+
   return (
     <html lang="en" className="h-full antialiased">
       <body className="flex min-h-full flex-col bg-[var(--color-cream)] text-[var(--color-ink)]">

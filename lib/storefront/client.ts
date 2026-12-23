@@ -4,6 +4,7 @@ import { headers } from "next/headers"
 import { createStorefrontApiClient, type StorefrontApiClient } from "@shopify/storefront-api-client"
 import { REVALIDATE_SECONDS } from "./cache"
 import { ShopifyApiError, ShopifyConfigError } from "./errors"
+import { reportShopifyError } from "./report"
 
 /** Latest stable Storefront API version at time of writing; override with SHOPIFY_STOREFRONT_API_VERSION. */
 const DEFAULT_API_VERSION = "2026-10"
@@ -90,7 +91,9 @@ async function execute<T>(
       : errors?.message ?? "empty response"
     console.error(`[shopify] ${operation} failed`, { status, detail })
     // `errors` is the Storefront client's error object (message, status, graphQLErrors); it holds no request headers.
-    throw new ShopifyApiError(operation, detail, status, errors)
+    const error = new ShopifyApiError(operation, detail, status, errors)
+    reportShopifyError(error)
+    throw error
   }
   return data
 }

@@ -33,6 +33,8 @@ export default defineConfig({
       RESEND_API_KEY: "",
       CONTACT_EMAIL: "",
       NEXT_TELEMETRY_DISABLED: "1",
+      // Keeps Sentry from starting (lib/sentry-options.ts).
+      NEXT_PUBLIC_E2E: "1",
     },
   },
 })
