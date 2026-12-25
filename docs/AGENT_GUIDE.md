@@ -9,7 +9,7 @@ This file adds what's specific to this repo. Read `AGENTS.md` and the README fir
 - Headless Shopify + Next.js 16 store for client Sarah (sublimation merch). Checkout is
   Shopify-hosted.
 - Stack: React 19, TypeScript, Tailwind v4, pnpm, Vitest, Playwright (browser tests), Sentry (errors
-  only).
+  only). Node 24.x, pinned in `package.json` and `.nvmrc` (CI reads `.nvmrc`).
 - Vercel: project `honeybees` in the `denkoregroup` team (moved from `davids-projects` in Dec 2026).
 - Go-live target: was about **Dec 8, 2026** (David's target; the client has no hard date). That date has
   passed and the cutover issues are still open, so David confirms the new one.
@@ -47,7 +47,7 @@ This file adds what's specific to this repo. Read `AGENTS.md` and the README fir
 
 ## Queue snapshot (Dec 25, 2026; check GitHub before acting)
 
-Main is `bd4bed2` (merge of #96). Open PRs when written: #97 to #100, all drafts. The roadmap, #76, sets the order.
+Main is `da9aa06` (merge of #97). Open PRs when written: #98 to #100, all drafts. The roadmap, #76, sets the order.
 
 **Agent lane, in order:**
 
@@ -59,12 +59,12 @@ Main is `bd4bed2` (merge of #96). Open PRs when written: #97 to #100, all drafts
 **Done since Dec 2:** docs refresh (#86), centered desktop category row (#88, for #87), end-to-end
 browser tests with made-up data (#90, for #29), "send" instead of "upload" for customer designs
 (#91), Vercel team docs (#93), Sentry error tracking, errors only (#94), the bee favicon (#95),
-Sentry's extra `/sentry-tunnel` route switched off (#96).
+Sentry's extra `/sentry-tunnel` route switched off (#96), Node pinned to 24.x (#97, merged by David on
+Dec 25).
 
-**Open PRs (drafts):** #97 pins Node to 24.x (CI green; Conductor review: needs David). #98 adds
-Vercel Web Analytics, page views only; rebase it after #97 merges; whether the site needs a privacy
-notice is still open. #99 proposes wording for that notice (docs only) and waits on David; #100 is this
-refresh.
+**Open PRs (drafts):** #98 adds Vercel Web Analytics, page views only; main (with #97) has been
+merged into it; whether the site needs a privacy notice is still open. #99 proposes wording for that
+notice (docs only) and waits on David; #100 is this refresh.
 
 **Open issues whose PRs merged (David closes):** #87 (all done in #88). #29 (tests built in #90;
 what's left is the CI build step still using the real store secrets, which David decides). #22 (the
@@ -74,7 +74,7 @@ background refresh failures aren't sent). #36 (all code items are on main; only 
 stray branches remains, David). #41 is likely closable once a preview shows product photos;
 `next.config.ts` already allows `cdn.shopify.com`. #74 stays open (see below).
 
-**Waiting on David:** confirm the new go-live date; decide #97 and #98; check a preview of main (hero
+**Waiting on David:** confirm the new go-live date; decide #98; check a preview of main (hero
 and product photos, centered categories, tab icon); after the next production deploy, trigger one
 error and look for it in Sentry; the launch cutover in `docs/LAUNCH_CUTOVER.md` (#17, #18, #43, #44,
 #46, #59, and removing `SHOPIFY_STOREFRONT_API_URL` from both Vercel projects; DNS can take up to 48
