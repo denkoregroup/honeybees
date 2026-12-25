@@ -5,6 +5,7 @@ import { TopBar } from "@/components/layout/TopBar"
 import { Header } from "@/components/layout/Header"
 import { Footer } from "@/components/layout/Footer"
 import { CartDrawer } from "@/components/features/CartDrawer"
+import { SiteAnalytics } from "@/components/layout/SiteAnalytics"
 import { BASE_OPEN_GRAPH, SITE_NAME, SITE_URL } from "@/lib/site"
 
 const inter = Inter({
@@ -71,6 +72,7 @@ export default function RootLayout({
         </main>
         <Footer />
         <CartDrawer />
+        <SiteAnalytics />
       </body>
     </html>
   )
