@@ -47,7 +47,7 @@ This file adds what's specific to this repo. Read `AGENTS.md` and the README fir
 
 ## Queue snapshot (Dec 25, 2026; check GitHub before acting)
 
-Main is `bd4bed2` (merge of #96). Open PRs: #97 and #98, both drafts. The roadmap, #76, sets the order.
+Main is `bd4bed2` (merge of #96). Open PRs when written: #97 to #100, all drafts. The roadmap, #76, sets the order.
 
 **Agent lane, in order:**
 
@@ -63,7 +63,8 @@ Sentry's extra `/sentry-tunnel` route switched off (#96).
 
 **Open PRs (drafts):** #97 pins Node to 24.x (CI green; Conductor review: needs David). #98 adds
 Vercel Web Analytics, page views only; rebase it after #97 merges; whether the site needs a privacy
-notice is still open.
+notice is still open. #99 proposes wording for that notice (docs only) and waits on David; #100 is this
+refresh.
 
 **Open issues whose PRs merged (David closes):** #87 (all done in #88). #29 (tests built in #90;
 what's left is the CI build step still using the real store secrets, which David decides). #22 (the
