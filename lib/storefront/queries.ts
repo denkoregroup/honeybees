@@ -60,6 +60,16 @@ export const PRODUCTS_QUERY = `#graphql
   }
 `
 
+/** The search term is a variable, never part of the document. `types` limits results to products. */
+export const SEARCH_PRODUCTS_QUERY = `#graphql
+  query SearchProducts($query: String!, $first: Int!, $after: String) {
+    search(query: $query, first: $first, after: $after, types: [PRODUCT]) {
+      nodes { ... on Product { ${PRODUCT_CARD_FIELDS} } }
+      ${PAGE_INFO}
+    }
+  }
+`
+
 export const PRODUCT_BY_HANDLE_QUERY = `#graphql
   query ProductByHandle($handle: String!) {
     product(handle: $handle) { ${PRODUCT_DETAIL_FIELDS} }

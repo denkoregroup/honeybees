@@ -4,6 +4,7 @@ import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { useState } from "react"
 import { ShoppingCart, Menu, X } from "lucide-react"
+import { HeaderSearch } from "@/components/layout/HeaderSearch"
 import { Logo } from "@/components/layout/Logo"
 import { useCartStore } from "@/store/cart"
 import { isNavActive } from "./nav"
@@ -49,7 +50,7 @@ export function Header() {
           </Link>
 
           <div className="flex items-center justify-end">
-            {/* There's no search yet (a dead search box loses buyers), so this is a plain shop link. */}
+            {/* A shortcut to the whole catalog; the search box is on its own row below. */}
             <Link href="/shop" className="focus-ring flex h-11 w-11 items-center justify-center text-[12px] font-bold uppercase tracking-wide text-[var(--color-ink)]">
               Shop
             </Link>
@@ -68,6 +69,8 @@ export function Header() {
             </button>
           </div>
         </div>
+
+        <HeaderSearch className="px-4 pb-3" />
 
         {mobileOpen && (
           <nav
@@ -128,7 +131,8 @@ export function Header() {
               : <Menu className="h-5 w-5" style={{ color: "var(--color-gray)" }} />
             }
           </button>
-
+          {/* The hamburger is hidden from lg up, where the nav row below takes over; the search box stays. */}
+          <HeaderSearch className="w-full max-w-[260px]" />
         </div>
 
         {/* Center: Logo */}

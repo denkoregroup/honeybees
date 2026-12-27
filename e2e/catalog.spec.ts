@@ -63,3 +63,22 @@ for (const [path, heading] of STATIC_PAGES) {
     await expect(page.getByRole("heading", { level: 1, name: heading })).toBeVisible()
   })
 }
+
+test("the header search box finds a product", async ({ page }) => {
+  await page.goto("/about")
+  // Only one of the header's two search forms (phone and desktop) is visible at a time.
+  await page.getByRole("searchbox", { name: "Search products" }).fill("  tumbler ")
+  await page.getByRole("searchbox", { name: "Search products" }).press("Enter")
+
+  await expect(page).toHaveURL(/\/search\?q=(%20|\+)*tumbler/)
+  await expect(page.getByRole("heading", { level: 1, name: "SEARCH" })).toBeVisible()
+  await expect(page.getByRole("link", { name: /Fake Test Tumbler.*\$11\.11/ })).toBeVisible()
+  await expect(page.getByRole("link", { name: /Fake Test Shirt/ })).toHaveCount(0)
+})
+
+test("a search with no matches points to custom orders", async ({ page }) => {
+  await page.goto("/search?q=zzzz")
+
+  await expect(page.getByText("No products found for “zzzz”", { exact: false })).toBeVisible()
+  await expect(page.getByRole("link", { name: /REQUEST A CUSTOM ORDER/ })).toHaveAttribute("href", "/contact")
+})

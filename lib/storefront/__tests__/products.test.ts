@@ -4,7 +4,9 @@ import { EXTRA_VARIANTS_PAGE_SIZE, MAX_EXTRA_VARIANT_PAGES } from "../products"
 import { VARIANTS_PAGE_SIZE } from "../queries"
 import {
   type SentRequest,
+  TOKEN,
   gqlData,
+  jsonResponse,
   rawProduct,
   rawSummary,
   rawVariant,
@@ -65,6 +67,100 @@ describe("getProducts", () => {
     const { getProducts } = await loadProducts()
     await expect(getProducts({ first: 0 })).rejects.toBeInstanceOf(RangeError)
     expect(fetchMock).not.toHaveBeenCalled()
+  })
+})
+
+describe("searchProducts", () => {
+  const searchResult = (nodes: unknown[], pageInfo = { hasNextPage: false, endCursor: null as string | null }) =>
+    gqlData({ search: { nodes, pageInfo } })
+
+  it("sends the term as a variable, with page variables and the products tag, and returns summaries", async () => {
+    const fetchMock = stubFetch(() =>
+      searchResult([rawSummary(), rawSummary({ id: "gid://shopify/Product/2", handle: "second" })], {
+        hasNextPage: true,
+        endCursor: "cursor-2",
+      })
+    )
+    const { searchProducts } = await loadProducts()
+    const page = await searchProducts("tumbler", { first: 2, after: "cursor-1" })
+
+    expect(page.items.map((p) => p.handle)).toEqual(["bee-kind-tumbler", "second"])
+    expect(page.pageInfo).toEqual({ hasNextPage: true, endCursor: "cursor-2" })
+    expect(page.items[0].priceRange.min).toEqual({ amount: "24.99", currencyCode: "USD" })
+
+    const [request] = sentRequests(fetchMock)
+    expect(request.variables).toEqual({ query: "tumbler", first: 2, after: "cursor-1" })
+    expect(request.next?.tags).toEqual([CACHE_TAGS.products])
+    expect(request.query).toContain("search(")
+    expect(request.query).toContain("types: [PRODUCT]")
+  })
+
+  it("defaults to a page of 24 and no cursor", async () => {
+    const fetchMock = stubFetch(() => searchResult([]))
+    const { searchProducts } = await loadProducts()
+    await searchProducts("tumbler")
+    expect(sentRequests(fetchMock)[0].variables).toEqual({ query: "tumbler", first: 24, after: null })
+  })
+
+  it("trims the term", async () => {
+    const fetchMock = stubFetch(() => searchResult([]))
+    const { searchProducts } = await loadProducts()
+    await searchProducts("  tumbler \n")
+    expect(sentRequests(fetchMock)[0].variables.query).toBe("tumbler")
+  })
+
+  it("cuts a long term to 100 characters, whole characters only", async () => {
+    const fetchMock = stubFetch(() => searchResult([]))
+    const { searchProducts } = await loadProducts()
+    await searchProducts("x".repeat(500))
+    await searchProducts("🐢".repeat(150))
+    const [plain, emoji] = sentRequests(fetchMock)
+    expect(plain.variables.query).toBe("x".repeat(100))
+    expect(emoji.variables.query).toBe("🐢".repeat(100))
+  })
+
+  it("never puts the term in the GraphQL document, whatever it contains", async () => {
+    const fetchMock = stubFetch(() => searchResult([]))
+    const { searchProducts } = await loadProducts()
+    const nasty = 'a") { id } } mutation { x } query("b'
+    await searchProducts(nasty)
+    const [request] = sentRequests(fetchMock)
+    expect(request.variables.query).toBe(nasty)
+    expect(request.query).not.toContain("mutation { x }")
+    expect(request.query).not.toContain(nasty)
+  })
+
+  it.each(["", "   ", "\t\n"])("returns no results for the empty term %j without making a request", async (term) => {
+    const fetchMock = stubFetch(() => searchResult([]))
+    const { searchProducts } = await loadProducts()
+    expect(await searchProducts(term)).toEqual({ items: [], pageInfo: { hasNextPage: false, endCursor: null } })
+    expect(fetchMock).not.toHaveBeenCalled()
+  })
+
+  it("returns an empty page when nothing matches", async () => {
+    stubFetch(() => searchResult([]))
+    const { searchProducts } = await loadProducts()
+    expect(await searchProducts("unicorn")).toEqual({
+      items: [],
+      pageInfo: { hasNextPage: false, endCursor: null },
+    })
+  })
+
+  it("rejects an invalid page size before making a request", async () => {
+    const fetchMock = stubFetch(() => searchResult([]))
+    const { searchProducts } = await loadProducts()
+    await expect(searchProducts("tumbler", { first: 251 })).rejects.toBeInstanceOf(RangeError)
+    expect(fetchMock).not.toHaveBeenCalled()
+  })
+
+  it("throws ShopifyApiError, logging the operation but not the term or the token", async () => {
+    stubFetch(() => jsonResponse({ errors: [{ message: "Throttled" }] }, 200))
+    const { searchProducts, ShopifyApiError } = await loadProducts()
+    await expect(searchProducts("secret-ish term")).rejects.toBeInstanceOf(ShopifyApiError)
+    const logged = JSON.stringify(errorLog.mock.calls)
+    expect(logged).toContain("searchProducts")
+    expect(logged).not.toContain("secret-ish term")
+    expect(logged).not.toContain(TOKEN)
   })
 })
 
