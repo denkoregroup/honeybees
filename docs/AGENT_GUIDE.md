@@ -8,9 +8,11 @@ This file adds what's specific to this repo. Read `AGENTS.md` and the README fir
 
 - Headless Shopify + Next.js 16 store for client Sarah (sublimation merch). Checkout is
   Shopify-hosted.
-- Stack: React 19, TypeScript, Tailwind v4, pnpm, Vitest.
+- Stack: React 19, TypeScript, Tailwind v4, pnpm, Vitest, Playwright (browser tests), Sentry (errors
+  only). Node 24.x, pinned in `package.json` and `.nvmrc` (CI reads `.nvmrc`).
 - Vercel: project `honeybees` in the `denkoregroup` team (moved from `davids-projects` in Dec 2026).
-- Go-live target: about **Dec 8, 2026**. David's target; the client has no hard date.
+- Go-live target: was about **Dec 8, 2026** (David's target; the client has no hard date). That date has
+  passed and the cutover issues are still open, so David confirms the new one.
 
 ## Commands
 
@@ -43,35 +45,45 @@ This file adds what's specific to this repo. Read `AGENTS.md` and the README fir
 - The home page collection tiles are live data, so the home page fails if Shopify is down. Decide
   the failure behavior in #24.
 
-## Queue snapshot (Dec 2, 2026; check GitHub before acting)
+## Queue snapshot (Dec 25, 2026; check GitHub before acting)
 
-Main was `38e26d6` (merge of #83) with no open PRs. The roadmap, #76, sets the order.
+Main is `da9aa06` (merge of #97). Open PRs when written: #98 to #100, all drafts. The roadmap, #76, sets the order.
 
 **Agent lane, in order:**
 
-1. This docs refresh (#85).
-2. #29 End-to-end tests for pages and cart. *Refine first*: comment a plan on the issue, no code.
-3. Copy update after Sarah answers #74 (one small PR).
+1. This docs refresh.
+2. Nothing else launch-side waits on an agent: #29 (#90) and the "send" copy update (#91) are done.
+3. Further copy changes wait on Sarah's answers (#74): brand rose, color list, size charts.
 4. After launch only: #70, #23, #33, #12 (all *refine first*), #13 (blocked).
 
-**Done since Nov 24:** launch readiness (#67, #68, #69, #71, #72, #73), FAQ (#75), housekeeping
-(#77), Shopify failure logging and the integration-lessons log (#78), contact address and sender
-(#82), unconfirmed claims removed and hero photos live (#83), launch runbook `LAUNCH_CUTOVER.md`
-(#84).
+**Done since Dec 2:** docs refresh (#86), centered desktop category row (#88, for #87), end-to-end
+browser tests with made-up data (#90, for #29), "send" instead of "upload" for customer designs
+(#91), Vercel team docs (#93), Sentry error tracking, errors only (#94), the bee favicon (#95),
+Sentry's extra `/sentry-tunnel` route switched off (#96), Node pinned to 24.x (#97, merged by David on
+Dec 25).
 
-**Open issues whose PRs merged (David closes):** #79 and #80 (all items done), #81 (code done;
-waits on verifying `honeybeedesigns.shop` in Resend). #41 is likely closable once a preview shows
-product photos; `next.config.ts` already allows `cdn.shopify.com`.
+**Open PRs (drafts):** #98 adds Vercel Web Analytics, page views only; main (with #97) has been
+merged into it; whether the site needs a privacy notice is still open. #99 proposes wording for that
+notice (docs only) and waits on David; #100 is this refresh.
 
-**Waiting on David:** check the new hero and product photos on a preview of main; verify the
-domain in Resend; launch cutover following `docs/LAUNCH_CUTOVER.md` (#17, #18, #43, #44, #46, #59,
-and removing `SHOPIFY_STOREFRONT_API_URL` from both Vercel projects; DNS can take up to 48 hours,
-so start well before Dec 8); Shopify admin cleanup and policies; #22 (choose an error tracker and
-sampling rule); #36 leftovers (delete merged and stray branches).
+**Open issues whose PRs merged (David closes):** #87 (all done in #88). #29 (tests built in #90;
+what's left is the CI build step still using the real store secrets, which David decides). #22 (the
+tracker is Sentry: #94 and #96; no tracing or replay, no sample rate set in code, so every error is
+sent; not yet confirmed that an event arrives from production, and contact-form errors and Next's
+background refresh failures aren't sent). #36 (all code items are on main; only deleting merged and
+stray branches remains, David). #41 is likely closable once a preview shows product photos;
+`next.config.ts` already allows `cdn.shopify.com`. #74 stays open (see below).
 
-**Waiting on the client (#74):** contact email, returns wording, turnaround, reply time, hours,
-social links, brand rose colour, design uploads, hero photos, color list and size charts. The code
-already follows her own copy where it exists.
+**Waiting on David:** confirm the new go-live date; decide #98; check a preview of main (hero
+and product photos, centered categories, tab icon); after the next production deploy, trigger one
+error and look for it in Sentry; the launch cutover in `docs/LAUNCH_CUTOVER.md` (#17, #18, #43, #44,
+#46, #59, and removing `SHOPIFY_STOREFRONT_API_URL` from both Vercel projects; DNS can take up to 48
+hours); Resend sending-domain verification for the contact form (#59); Shopify admin cleanup and the
+Refund and Shipping policies in Sarah's wording; #36 branch deletion.
+
+**Waiting on the client (#74):** brand rose colour, color list and size charts (hero photos are still
+listed on the issue). Returns, turnaround, reply time, hours and social links already match David's
+Dec 6 answers on main.
 
 This repo is public: keep this file free of tokens, store credentials, customer data and anything
 the client wouldn't want published.
