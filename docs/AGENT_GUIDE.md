@@ -54,17 +54,16 @@ Main is `bc54523` (merge of #98, at David's request on Dec 31). Open PRs when wr
 
 **Agent lane, in order:**
 
-1. Nothing launch-side waits on an agent right now (this refresh is docs only).
-2. Nothing else launch-side waits on an agent: #29 (#90) and the "send" copy update (#91) are done.
-3. Further copy changes wait on Sarah's answers (#74): brand rose, color list, size charts.
-4. After launch only: #70, #23, #33, #12 (all *refine first*), #13 (blocked).
+1. Nothing launch-side waits on an agent right now: #29 (#90) and the "send" copy update (#91) are done.
+2. Further copy changes wait on Sarah's answers (#74): brand rose, color list, size charts.
+3. After launch only: #70, #23, #33, #12 (all *refine first*), #13 (blocked).
 
 **Done since Dec 2:** docs refresh (#86), centered desktop category row (#88, for #87), end-to-end
 browser tests with made-up data (#90, for #29), "send" instead of "upload" for customer designs
 (#91), Vercel team docs (#93), Sentry error tracking, errors only (#94), the bee favicon (#95),
 Sentry's extra `/sentry-tunnel` route switched off (#96), Node pinned to 24.x (#97, merged by David on
-Dec 25), docs refresh (#100), Vercel Web Analytics, page views only (#98, merged Dec 31; counting
-starts on the next production deploy).
+Dec 25), docs refresh (#100), Vercel Web Analytics, page views only (#98, merged and deployed to
+production Dec 31).
 
 **Open PRs (drafts):** #99 proposes wording for a notice that the shop counts page views (see #98;
 whether a notice is needed is still open), docs only, and waits on David. #102 is this refresh.
