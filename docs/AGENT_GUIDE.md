@@ -11,8 +11,9 @@ This file adds what's specific to this repo. Read `AGENTS.md` and the README fir
 - Stack: React 19, TypeScript, Tailwind v4, pnpm, Vitest, Playwright (browser tests), Sentry (errors
   only). Node 24.x, pinned in `package.json` and `.nvmrc` (CI reads `.nvmrc`).
 - Vercel: project `honeybees` in the `denkoregroup` team (moved from `davids-projects` in Dec 2026).
-- Go-live target: was about **Dec 8, 2026** (David's target; the client has no hard date). That date has
-  passed and the cutover issues are still open, so David confirms the new one.
+- Go-live: the site is live on `honeybeedesigns.shop`; David says that was done on Dec 8, 2026 (told to
+  an agent on Dec 31). Some cutover issues are still open (see `docs/LAUNCH_CUTOVER.md`), so treat the
+  remaining checklist items as live-site follow-ups, not a pre-launch gate.
 
 ## Commands
 
@@ -77,7 +78,7 @@ background refresh failures aren't sent). #36 (all code items are on main; only 
 stray branches remains, David). #41 is likely closable once a preview shows product photos;
 `next.config.ts` already allows `cdn.shopify.com`. #74 stays open (see below).
 
-**Waiting on David:** confirm the new go-live date; decide #98; check a preview of main (hero
+**Waiting on David:** decide #98; check a preview of main (hero
 and product photos, centered categories, tab icon); after the next production deploy, trigger one
 error and look for it in Sentry; the rest of the launch cutover in `docs/LAUNCH_CUTOVER.md` (the domain
 switch looks done, see its status section; still open: #44, #46, #59 and ticking off #17, #18, #43;
