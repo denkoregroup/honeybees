@@ -6,6 +6,17 @@ Who: **David** does the Vercel, Shopify, GitHub and DNS steps. **Sarah** answers
 
 Never write a token, API key or signed URL into an issue, PR or this file. The repo is public.
 
+## Status check, Dec 31, 2026
+
+Read-only look by an agent at Vercel and a screenshot of Shopify's Domains page from David. No boxes below are ticked for you: tick them when you have seen it yourself. Names only, no values.
+
+- **Domain:** `honeybeedesigns.shop` is added to the `honeybees` Vercel project, verified, and Vercel reports its DNS as correctly configured. `www` redirects to it. Shopify's Domains page shows `checkout.honeybeedesigns.shop` as connected and primary, and the root and `www` domains as disconnected. That matches steps 10, 11 and 13, so the switch looks done. Not verified: that the live pages load, and that a cart opens checkout on the subdomain (step 17).
+- **`NEXT_PUBLIC_SITE_URL`:** set in Production and Preview to `https://honeybeedesigns.shop` (since Dec 8), which is step 12.
+- **Token type:** `SHOPIFY_STOREFRONT_TOKEN_TYPE` is `public` in Production and Preview, which is the "Stay on public" option below.
+- **Set in Vercel, Production and Preview:** `SHOPIFY_STORE_DOMAIN`, `SHOPIFY_STOREFRONT_ACCESS_TOKEN`, `SHOPIFY_STOREFRONT_TOKEN_TYPE`, `CONTACT_EMAIL`, `NEXT_PUBLIC_SITE_URL`, and the Sentry names (`NEXT_PUBLIC_SENTRY_DSN`, `SENTRY_AUTH_TOKEN`, `SENTRY_ORG`, `SENTRY_PROJECT`, `SENTRY_PUBLIC_KEY`, `SENTRY_OTLP_TRACES_URL`, `SENTRY_VERCEL_LOG_DRAIN_URL`). `RESEND_API_KEY` is in Production only, as the table below expects. The Sentry names aren't in the table below yet.
+- **`SHOPIFY_STOREFRONT_API_URL`:** not in the `honeybees` project (step 3). The second project in the other team wasn't checked.
+- **Not checked:** the GitHub Actions secrets, Resend domain verification, Shopify notification URLs and feeds (#44), branded checkout (#46) and the test order.
+
 ## Issues behind this list
 
 - [#17 Use the one correct Vercel project and set the Shopify env vars](https://github.com/denkoregroup/honeybees/issues/17)

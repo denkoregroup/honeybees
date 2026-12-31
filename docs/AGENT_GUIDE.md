@@ -45,13 +45,15 @@ This file adds what's specific to this repo. Read `AGENTS.md` and the README fir
 - The home page collection tiles are live data, so the home page fails if Shopify is down. Decide
   the failure behavior in #24.
 
-## Queue snapshot (Dec 25, 2026; check GitHub before acting)
+## Queue snapshot (Dec 31, 2026; check GitHub before acting)
 
-Main is `da9aa06` (merge of #97). Open PRs when written: #98 to #100, all drafts. The roadmap, #76, sets the order.
+Main is `b2d8b1d` (merge of #100). Open PRs when written: #98, #99 and #101, all drafts. The roadmap, #76, sets the order.
+
+**Live status (read-only check, Dec 31):** production is on main `b2d8b1d` and the last five production deploys succeeded. `honeybeedesigns.shop` is attached to the Vercel project and Vercel reports its DNS as correctly configured, with `www` redirecting to it. In Shopify, `checkout.honeybeedesigns.shop` is the connected primary domain and the root and `www` domains show as disconnected. So the new site appears to be on the real domain already; see the status section in `docs/LAUNCH_CUTOVER.md`. Not verified: that the pages load from outside Vercel.
 
 **Agent lane, in order:**
 
-1. This docs refresh.
+1. Nothing launch-side waits on an agent right now (this refresh is docs only).
 2. Nothing else launch-side waits on an agent: #29 (#90) and the "send" copy update (#91) are done.
 3. Further copy changes wait on Sarah's answers (#74): brand rose, color list, size charts.
 4. After launch only: #70, #23, #33, #12 (all *refine first*), #13 (blocked).
@@ -60,11 +62,12 @@ Main is `da9aa06` (merge of #97). Open PRs when written: #98 to #100, all drafts
 browser tests with made-up data (#90, for #29), "send" instead of "upload" for customer designs
 (#91), Vercel team docs (#93), Sentry error tracking, errors only (#94), the bee favicon (#95),
 Sentry's extra `/sentry-tunnel` route switched off (#96), Node pinned to 24.x (#97, merged by David on
-Dec 25).
+Dec 25), docs refresh (#100).
 
-**Open PRs (drafts):** #98 adds Vercel Web Analytics, page views only; main (with #97) has been
-merged into it; whether the site needs a privacy notice is still open. #99 proposes wording for that
-notice (docs only) and waits on David; #100 is this refresh.
+**Open PRs (drafts):** #98 adds Vercel Web Analytics, page views only; whether the site needs a
+privacy notice is still open. #99 proposes wording for that notice (docs only) and waits on David.
+#101 adds product search (#70, an After-launch item); David decides whether to merge now or wait for
+a bigger catalog (about 12 products now).
 
 **Open issues whose PRs merged (David closes):** #87 (all done in #88). #29 (tests built in #90;
 what's left is the CI build step still using the real store secrets, which David decides). #22 (the
@@ -76,9 +79,10 @@ stray branches remains, David). #41 is likely closable once a preview shows prod
 
 **Waiting on David:** confirm the new go-live date; decide #98; check a preview of main (hero
 and product photos, centered categories, tab icon); after the next production deploy, trigger one
-error and look for it in Sentry; the launch cutover in `docs/LAUNCH_CUTOVER.md` (#17, #18, #43, #44,
-#46, #59, and removing `SHOPIFY_STOREFRONT_API_URL` from both Vercel projects; DNS can take up to 48
-hours); Resend sending-domain verification for the contact form (#59); Shopify admin cleanup and the
+error and look for it in Sentry; the rest of the launch cutover in `docs/LAUNCH_CUTOVER.md` (the domain
+switch looks done, see its status section; still open: #44, #46, #59 and ticking off #17, #18, #43;
+`SHOPIFY_STOREFRONT_API_URL` is not in the `honeybees` Vercel project, the other project isn't checked);
+set up Google Search Console for `honeybeedesigns.shop`; Resend sending-domain verification for the contact form (#59); Shopify admin cleanup and the
 Refund and Shipping policies in Sarah's wording; #36 branch deletion.
 
 **Waiting on the client (#74):** brand rose colour, color list and size charts (hero photos are still
