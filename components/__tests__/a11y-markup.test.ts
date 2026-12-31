@@ -71,10 +71,6 @@ describe("Header", () => {
     expect(unnamedButtons(html)).toEqual([])
   })
 
-  it("has no search box, since the site has no search yet", () => {
-    expect(tags(html, "input")).toEqual([])
-  })
-
   it("has no Account or Wishlist controls, since the shop is guest checkout only (#45)", () => {
     const labels = tags(html, "button").map((b) => attr(b, "aria-label"))
     expect(labels).not.toContain("Account")

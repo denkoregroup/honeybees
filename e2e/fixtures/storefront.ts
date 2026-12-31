@@ -58,6 +58,10 @@ export function fakeStorefront() {
   const operations: Record<string, (variables: Variables) => unknown> = {
     ShopPolicies: () => ({ shop: catalog.policies }),
     Products: () => ({ products: connection(catalog.products) }),
+    // Just enough to prove the page is wired to the query: Shopify's real ranking isn't reproduced.
+    SearchProducts: ({ query }) => ({
+      search: connection(catalog.products.filter((p) => p.title.toLowerCase().includes(query.toLowerCase()))),
+    }),
     ProductByHandle: ({ handle }) => ({ product: catalog.products.find((p) => p.handle === handle) ?? null }),
     Collections: () => ({
       collections: connection(

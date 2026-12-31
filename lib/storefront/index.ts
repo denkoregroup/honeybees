@@ -1,6 +1,6 @@
 import "server-only"
 
-export { getProducts, getProductByHandle } from "./products"
+export { getProducts, getProductByHandle, searchProducts } from "./products"
 export { getCollections, getCollectionByHandle } from "./collections"
 export { getShopPolicies } from "./shop"
 export { getCart, addLine, updateLine, removeLine, type StoredCart } from "./cart"

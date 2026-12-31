@@ -1,5 +1,6 @@
 import "server-only"
 
+import { cleanSearchTerm } from "../search"
 import { CACHE_TAGS } from "./cache"
 import { storefrontRequest } from "./client"
 import {
@@ -16,6 +17,7 @@ import {
   PRODUCTS_QUERY,
   PRODUCT_BY_HANDLE_QUERY,
   PRODUCT_VARIANTS_QUERY,
+  SEARCH_PRODUCTS_QUERY,
 } from "./queries"
 import type { Page, PageArgs, Product, ProductSummary } from "./types"
 
@@ -31,6 +33,23 @@ export async function getProducts(args: PageArgs = {}): Promise<Page<ProductSumm
     [CACHE_TAGS.products]
   )
   return normalizePage(data.products, normalizeProductSummary)
+}
+
+/**
+ * Products matching a search term, best match first (Shopify's relevance order). The term is trimmed
+ * and cut to MAX_SEARCH_LENGTH; an empty one returns no results without asking Shopify. Cached and
+ * tagged like other catalog reads, so a products invalidation also refreshes searches.
+ */
+export async function searchProducts(term: string, args: PageArgs = {}): Promise<Page<ProductSummary>> {
+  const query = cleanSearchTerm(term)
+  if (!query) return { items: [], pageInfo: { hasNextPage: false, endCursor: null } }
+  const data = await storefrontRequest<{ search: RawConnection<RawProductSummary> }>(
+    "searchProducts",
+    SEARCH_PRODUCTS_QUERY,
+    { query, ...pageVariables(args, 24) },
+    [CACHE_TAGS.products]
+  )
+  return normalizePage(data.search, normalizeProductSummary)
 }
 
 /**
