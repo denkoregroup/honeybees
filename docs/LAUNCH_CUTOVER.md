@@ -15,6 +15,7 @@ Read-only look by an agent at Vercel and a screenshot of Shopify's Domains page 
 - **Token type:** `SHOPIFY_STOREFRONT_TOKEN_TYPE` is `public` in Production and Preview, which is the "Stay on public" option below.
 - **Set in Vercel, Production and Preview:** `SHOPIFY_STORE_DOMAIN`, `SHOPIFY_STOREFRONT_ACCESS_TOKEN`, `SHOPIFY_STOREFRONT_TOKEN_TYPE`, `CONTACT_EMAIL`, `NEXT_PUBLIC_SITE_URL`, and the Sentry names (`NEXT_PUBLIC_SENTRY_DSN`, `SENTRY_AUTH_TOKEN`, `SENTRY_ORG`, `SENTRY_PROJECT`, `SENTRY_PUBLIC_KEY`, `SENTRY_OTLP_TRACES_URL`, `SENTRY_VERCEL_LOG_DRAIN_URL`). `RESEND_API_KEY` is in Production only, as the table below expects. The Sentry names aren't in the table below yet.
 - **`SHOPIFY_STOREFRONT_API_URL`:** not in the `honeybees` project (step 3). The second project in the other team wasn't checked.
+- **Google Search Console:** David verified ownership of `honeybeedesigns.shop` as a Domain property on Dec 31. Still to do: submit `/sitemap.xml` there.
 - **Not checked:** the GitHub Actions secrets, Resend domain verification, Shopify notification URLs and feeds (#44), branded checkout (#46) and the test order.
 
 ## Issues behind this list
@@ -36,7 +37,7 @@ Read-only look by an agent at Vercel and a screenshot of Shopify's Domains page 
 Not done until answered. Steps 14 and 21 depend on the first two.
 
 - [ ] **Which inbox gets contact messages, and who owns the sending domain.** Waiting on Sarah ([#34](https://github.com/denkoregroup/honeybees/issues/34), [#59](https://github.com/denkoregroup/honeybees/issues/59)). [#81](https://github.com/denkoregroup/honeybees/issues/81) proposes Sarah's Gmail as the contact address and `noreply@honeybeedesigns.shop` as the sender.
-- [ ] **Verify `honeybeedesigns.shop` in Resend.** David ([#81](https://github.com/denkoregroup/honeybees/issues/81)). Needs a login to wherever that domain's DNS lives. Who holds that login isn't stated in the issues: ask Sarah if it isn't David.
+- [ ] **Verify `honeybeedesigns.shop` in Resend.** David ([#81](https://github.com/denkoregroup/honeybees/issues/81)). Needs a login to wherever that domain's DNS lives. David says the DNS records are edited in Shopify admin > Settings > Domains (Dec 31), so it is the Shopify login.
 - [ ] **Sarah's answers on copy, returns, hours and photos.** Waiting on Sarah. [#74](https://github.com/denkoregroup/honeybees/issues/74) says this blocks go-live.
 
 ## Before the switch
