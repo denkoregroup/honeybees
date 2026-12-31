@@ -48,9 +48,9 @@ This file adds what's specific to this repo. Read `AGENTS.md` and the README fir
 
 ## Queue snapshot (Dec 31, 2026; check GitHub before acting)
 
-Main is `b2d8b1d` (merge of #100). Open PRs when written: #98, #99 and #101, all drafts. The roadmap, #76, sets the order.
+Main is `bc54523` (merge of #98, at David's request on Dec 31). Open PRs when written: #99, #101 and #102, all drafts. The roadmap, #76, sets the order.
 
-**Live status (read-only check, Dec 31):** production is on main `b2d8b1d` and the last five production deploys succeeded. `honeybeedesigns.shop` is attached to the Vercel project and Vercel reports its DNS as correctly configured, with `www` redirecting to it. In Shopify, `checkout.honeybeedesigns.shop` is the connected primary domain and the root and `www` domains show as disconnected. So the new site appears to be on the real domain already; see the status section in `docs/LAUNCH_CUTOVER.md`. Not verified: that the pages load from outside Vercel.
+**Live status (read-only check, Dec 31):** production was on main `b2d8b1d` when checked, before #98 merged, and the last five production deploys had succeeded. `honeybeedesigns.shop` is attached to the Vercel project and Vercel reports its DNS as correctly configured, with `www` redirecting to it. In Shopify, `checkout.honeybeedesigns.shop` is the connected primary domain and the root and `www` domains show as disconnected. So the new site appears to be on the real domain already; see the status section in `docs/LAUNCH_CUTOVER.md`. Not verified: that the pages load from outside Vercel.
 
 **Agent lane, in order:**
 
@@ -63,10 +63,11 @@ Main is `b2d8b1d` (merge of #100). Open PRs when written: #98, #99 and #101, all
 browser tests with made-up data (#90, for #29), "send" instead of "upload" for customer designs
 (#91), Vercel team docs (#93), Sentry error tracking, errors only (#94), the bee favicon (#95),
 Sentry's extra `/sentry-tunnel` route switched off (#96), Node pinned to 24.x (#97, merged by David on
-Dec 25), docs refresh (#100).
+Dec 25), docs refresh (#100), Vercel Web Analytics, page views only (#98, merged Dec 31; counting
+starts on the next production deploy).
 
-**Open PRs (drafts):** #98 adds Vercel Web Analytics, page views only; whether the site needs a
-privacy notice is still open. #99 proposes wording for that notice (docs only) and waits on David.
+**Open PRs (drafts):** #99 proposes wording for a notice that the shop counts page views (see #98;
+whether a notice is needed is still open), docs only, and waits on David. #102 is this refresh.
 #101 adds product search (#70, an After-launch item); David decides whether to merge now or wait for
 a bigger catalog (about 12 products now).
 
@@ -78,7 +79,7 @@ background refresh failures aren't sent). #36 (all code items are on main; only 
 stray branches remains, David). #41 is likely closable once a preview shows product photos;
 `next.config.ts` already allows `cdn.shopify.com`. #74 stays open (see below).
 
-**Waiting on David:** decide #98; check a preview of main (hero
+**Waiting on David:** pick the #99 notice wording, or none; check a preview of main (hero
 and product photos, centered categories, tab icon); after the next production deploy, trigger one
 error and look for it in Sentry; the rest of the launch cutover in `docs/LAUNCH_CUTOVER.md` (the domain
 switch looks done, see its status section; still open: #44, #46, #59 and ticking off #17, #18, #43;
